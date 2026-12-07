@@ -1,6 +1,6 @@
 // Workout 4-Day Split: exercise data, illustrations and day tabs
 "use strict";
-const MN={glute:'Gluteus maximus',gmed:'Side glutes (medius & minimus)',abd:'Outer hip',quads:'Quadriceps',ham:'Hamstrings',add:'Inner thigh (adductors)',calf:'Calves',core:'Abs & core',lats:'Lats',ubk:'Upper back & traps',delt:'Shoulders (front & side delts)',rdelt:'Rear delts',bi:'Biceps',tri:'Triceps',back:'Lower back'};
+const MN={chest:'Chest',glute:'Gluteus maximus',gmed:'Side glutes (medius & minimus)',abd:'Outer hip',quads:'Quadriceps',ham:'Hamstrings',add:'Inner thigh (adductors)',calf:'Calves',core:'Abs & core',lats:'Lats',ubk:'Upper back & traps',delt:'Shoulders (front & side delts)',rdelt:'Rear delts',bi:'Biceps',tri:'Triceps',back:'Lower back'};
 const RG={chest:[[25,26,5,4],[35,26,5,4]],delt:[[15,23,3.2,4.5],[45,23,3.2,4.5]],bi:[[15,35,2.2,6],[45,35,2.2,6]],rdelt:[[75,23,3.2,4.5],[105,23,3.2,4.5]],tri:[[75,35,2.2,6],[105,35,2.2,6]],lats:[[83.5,35,4,9],[96.5,35,4,9]],ubk:[[90,23,7,4]],quads:[[23.5,70,5,14],[36.5,70,5,14]],add:[[28.3,63,1.8,8],[31.7,63,1.8,8]],abd:[[18.6,57,2,5],[41.4,57,2,5]],core:[[30,40,6,9]],calf:[[83.5,100,3.6,9],[96.5,100,3.6,9]],glute:[[85,59,5.5,5.5],[95,59,5.5,5.5]],gmed:[[80.5,51,3.5,3],[99.5,51,3.5,3]],ham:[[83.5,77,4.6,11],[96.5,77,4.6,11]],back:[[90,42,3.5,8]]};
 const sil=cx=>`<circle cx="${cx}" cy="10" r="6"/><rect x="${cx-12}" y="18" width="24" height="36" rx="6"/><rect x="${cx-17}" y="20" width="4" height="30" rx="2"/><rect x="${cx+13}" y="20" width="4" height="30" rx="2"/><rect x="${cx-12}" y="52" width="11" height="62" rx="5"/><rect x="${cx+1}" y="52" width="11" height="62" rx="5"/>`;
 const reg=(k,o)=>RG[k].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(--rasp)" fill-opacity="${o}"/>`).join('');
@@ -69,18 +69,36 @@ how:['Lie on your back, arms pointing to the ceiling, knees bent at 90° above y
 A:{h:[122,108],n:[110,112],hp:[70,112],k:[70,82],a:[94,82],t:[98,76],k2:[70,82],a2:[94,82],t2:[98,76],e:[110,94],w:[110,76],e2:[110,94],w2:[110,76]},B:{h:[122,108],n:[110,112],hp:[70,112],k:[70,82],a:[94,82],t:[98,76],k2:[44,106],a2:[16,108],t2:[12,102],e:[110,94],w:[110,76],e2:[130,110],w2:[150,108]},sh:[]},
 side:{name:'Side plank',q:'side plank proper form',p:['core'],s:['gmed'],
 how:['Lie on your side, elbow directly under your shoulder, feet stacked','Lift your hips until your body is one straight line','Hold while breathing steadily, then switch sides'],tip:'Too hard? Bend your knees and support on them.',bad:'Letting your hips sag toward the floor.',
-A:{h:[136,76],n:[126,86],hp:[90,110],k:[60,116],a:[30,122],t:[24,120],e:[126,122],w:[146,122],e2:[112,98],w2:[98,108]},B:{h:[136,76],n:[126,86],hp:[90,99],k:[60,111],a:[30,122],t:[24,120],e:[126,122],w:[146,122],e2:[112,90],w2:[96,96]},sh:[]}
+A:{h:[136,76],n:[126,86],hp:[90,110],k:[60,116],a:[30,122],t:[24,120],e:[126,122],w:[146,122],e2:[112,98],w2:[98,108]},B:{h:[136,76],n:[126,86],hp:[90,99],k:[60,111],a:[30,122],t:[24,120],e:[126,122],w:[146,122],e2:[112,90],w2:[96,96]},sh:[]},
+bench:{name:'Dumbbell bench press',q:'dumbbell bench press form',p:['chest'],s:['delt','tri'],
+how:['Lie on a flat bench, feet flat on the floor, dumbbells over your chest with straight arms','Pull your shoulder blades back and down into the bench','Lower the dumbbells to the sides of your chest, elbows about 45° from your body, then press back up'],tip:'Keep a small arch and your shoulder blades pinned; it protects the shoulders.',bad:'Flaring the elbows straight out to the sides.',
+A:{h:[50,86],n:[62,92],hp:[118,92],k:[146,84],a:[156,124],t:[168,124],e:[72,104],w:[74,82]},B:{h:[50,86],n:[62,92],hp:[118,92],k:[146,84],a:[156,124],t:[168,124],e:[66,70],w:[68,48]},sh:[['r',40,96,110,8],['l',60,104,60,124,4],['l',136,104,136,124,4]],plate:5},
+pushup:{name:'Incline push-up',q:'incline push up form',p:['chest','tri'],s:['delt','core'],
+how:['Hands on a bench or bar a little wider than your shoulders, walk your feet back','Brace your core and squeeze your glutes so your body is one straight line','Lower your chest to the edge, then push the bench away to straighten your arms'],tip:'Lower the bench as you get stronger, until you reach the floor.',bad:'Letting your hips sag or pike up.',
+A:{h:[142,68],n:[130,74],hp:[84,97],k:[58,110],a:[34,122],t:[26,124],e:[116,86],w:[142,84]},B:{h:[146,50],n:[134,56],hp:[84,89],k:[58,106],a:[34,122],t:[26,124],e:[138,70],w:[142,84]},sh:[['r',130,86,50,8],['l',136,94,136,124,4],['l',174,94,174,124,4]]},
+bicurl:{name:'Dumbbell biceps curl',q:'dumbbell bicep curl form',p:['bi'],s:[],
+how:['Stand tall with dumbbells at your sides, palms facing forward','Keep your elbows pinned to your sides and curl the weights up','Squeeze at the top, then lower slowly over 2–3 seconds'],tip:'Only the forearms move; upper arms stay still.',bad:'Swinging your body to lift the weight.',
+A:{...ST,e:[100,44],w:[102,62]},B:{...ST,e:[100,44],w:[112,30]},sh:[],plate:5},
+pushdown:{name:'Cable triceps pushdown',q:'cable tricep pushdown form',p:['tri'],s:[],
+how:['Set a rope or bar on a high pulley and stand close, elbows at your sides','Lean forward slightly and brace your core','Push down until your arms are straight, squeeze, then let your hands rise to chest height'],tip:'Spread the rope ends apart at the bottom for a stronger squeeze.',bad:'Letting the elbows drift forward and turning it into a press.',
+A:{...ST,e:[104,44],w:[118,34]},B:{...ST,e:[104,44],w:[108,62]},sh:[['l',150,8,150,124,6],['fk','w',148,12],['fc','w',0,0,3]]},
+rfly:{name:'Bent-over reverse fly',q:'bent over reverse dumbbell fly form',p:['rdelt','ubk'],s:['delt'],
+how:['Hold light dumbbells, hinge forward with a flat back until your chest is nearly parallel to the floor','Let the arms hang with a slight bend in the elbows','Raise the arms out to the sides to shoulder height, squeeze your shoulder blades, lower slowly'],tip:'Go light: rear delts are small and tire fast.',bad:'Jerking the weights up by lifting your torso.',
+A:{h:[122,44],n:[110,48],hp:[78,58],k:[90,90],a:[88,124],t:[100,124],e:[110,64],w:[111,80]},B:{h:[122,44],n:[110,48],hp:[78,58],k:[90,90],a:[88,124],t:[100,124],e:[104,40],w:[98,30]},sh:[],plate:4},
+backext:{name:'45° back extension',q:'45 degree back extension glute form',p:['back'],s:['glute','ham'],
+how:['Set the pad just below your hip bones, heels against the foot plate, arms crossed on your chest','Bend at the hips and lower your torso with a flat back','Lift until your body is a straight line, squeezing glutes and lower back, without leaning past straight'],tip:'Hold a plate on your chest once bodyweight feels easy.',bad:'Arching hard past a straight line at the top.',
+A:{h:[114,118],n:[110,108],hp:[92,78],k:[70,92],a:[50,104],t:[44,98],e:[100,96],w:[108,100]},B:{h:[146,44],n:[134,52],hp:[92,78],k:[70,92],a:[50,104],t:[44,98],e:[116,72],w:[124,62]},sh:[['l',40,124,96,84,5],['l',84,88,100,76,8],['l',42,112,56,102,6]]}
 };
 
 const DAYS=[
 {t:'Glutes & quads',k:'Day 1 · Monday',hero:'thrust',time:'50–60 min',intro:'Build the glutes and the front of the thighs. Start with the heaviest lift while you\'re fresh, finish with the burners.',
 r:[['thrust','4 × 8–12'],['bss','3 × 8–12 per leg'],['press45','3 × 10–12'],['legext','2 × 12–15'],['abd','3 × 12–15']]},
-{t:'Shoulders & back',k:'Day 2 · Tuesday',hero:'pulldown',time:'45–55 min',intro:'A strong back and rounded shoulders make the waist look smaller and improve posture. Control every rep; no swinging.',
-r:[['pulldown','3 × 8–12'],['row','3 × 10–12'],['dbrow','3 × 10 per arm'],['face','3 × 12–15'],['lateral','3 × 12–15']]},
+{t:'Upper-body strength',k:'Day 2 · Tuesday',hero:'bench',time:'60–70 min',intro:'Push and pull for the whole upper body: chest, back and arms. Heavy compound lifts first while you\'re fresh, arms to finish.',
+r:[['bench','4 × 8–10'],['pulldown','4 × 8–12'],['row','4 × 10–12'],['pushup','3 × 8–12'],['bicurl','3 × 10–12'],['pushdown','4 × 12–15']]},
 {t:'Glutes & hamstrings',k:'Day 3 · Thursday',hero:'rdl',time:'50–60 min',intro:'The back of the legs and glutes. Hip hinges and thrusts lift and round the glutes.',
 r:[['rdl','4 × 8–10'],['booty','3 × 10–12'],['curl','3 × 10–12'],['kick','3 × 12–15 per leg'],['bridge','2 × 12–15 per leg']]},
-{t:'Shoulders & abs',k:'Day 4 · Friday',hero:'ohp',time:'40–50 min',intro:'Shoulder shape plus a strong, controlled core. Abs are revealed by overall fat loss; these build strength underneath.',
-r:[['ohp','3 × 8–12'],['lateral','3 × 15'],['knee','3 × 10–12'],['bug','3 × 8 per side'],['side','3 × 20–40 s per side']]}
+{t:'Shoulders & back',k:'Day 4 · Friday',hero:'ohp',time:'60–70 min',intro:'Rounded shoulders and a strong back from top to bottom. Presses and raises shape the delts; rows and back extensions build posture.',
+r:[['ohp','4 × 8–10'],['dbrow','4 × 10 per arm'],['lateral','4 × 12–15'],['rfly','3 × 12–15'],['face','4 × 12–15'],['backext','3 × 10–12']]}
 ];
 
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
