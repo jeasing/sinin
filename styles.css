@@ -10,13 +10,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 a{color:var(--rasp)}
-.fig{position:relative}.fig>svg{display:block;width:100%;height:auto}
+.fig{position:relative}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .bar{position:sticky;top:0;z-index:5;background:var(--rasp);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px)}
 .brand{font:800 20px Archivo,sans-serif}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:1 1 520px;max-width:760px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:1 1 720px;max-width:1080px}
 .tabs a{color:#fff;text-decoration:none;border-radius:10px;padding:8px 10px;min-height:48px;display:flex;flex-direction:column;justify-content:center;line-height:1.2;background:rgba(255,255,255,.1)}
 .tabs a b{font:800 15px Archivo,sans-serif}.tabs a span{font-size:12.5px;opacity:.9}
 .tabs a:hover{background:rgba(255,255,255,.2)}
@@ -56,3 +56,41 @@ html{scroll-padding-top:72px}
 .next{display:flex;justify-content:flex-end;margin-top:28px}
 .next a{background:var(--rasp);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 20px;min-height:44px}
 .note{font-size:13px;color:var(--mut);text-align:center;padding:0 16px 32px}
+
+.fig>.pic{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+
+@media(max-width:600px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Intro page: anatomy drawing beside three short muscle cards */
+.intro .k{color:var(--rasp);font-weight:600;font-size:15px;margin:0 0 6px}
+.intro h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+.intro .lead{margin:10px 0 24px;color:var(--mut)}
+.in-wrap{display:grid;gap:clamp(14px,2vw,20px)}
+.in-fig{margin:0;border-radius:clamp(12px,2vw,22px);overflow:hidden;background:#1d1a1c}
+.in-fig img{display:block;width:100%;height:auto}
+.in-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.in-card{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px 16px;background:var(--card)}
+.in-card .exh{margin:0}.in-card .num{background:var(--c);width:30px;height:30px;font-size:15px}.in-card h3{font-size:19px}
+.in-card p{margin:6px 0 8px;font-size:15px}
+.in-card .mv{margin:0;padding:8px 10px;border-radius:10px;background:var(--rasp2);font-size:14.5px}.in-card .mv b{color:var(--ink)}
+.in-ex{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.in-ex li{background:var(--rasp2);border-radius:99px;padding:3px 10px;font-size:13.5px}
+.in-ex a{color:var(--ink);font-weight:600;text-decoration:none}.in-ex a:hover{color:var(--rasp)}
+.in-ex span{color:var(--mut);font-size:12px;margin-left:6px}
+@media(max-width:900px){.in-cards{grid-template-columns:minmax(0,1fr)}}
+
+/* Exercise library */
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.lib{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:14px 16px;background:var(--card)}
+.lib .exh{margin:0 0 6px}.lib .num{background:var(--c);width:30px;height:30px;font-size:15px}.lib h2{font-size:20px}
+.lib ol{list-style:none;margin:0;padding:0}
+.lib li{border-top:1px solid var(--line);padding:10px 0}
+.lib-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lib-h b{font-size:15.5px}
+.eq{flex:none;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.lib p{margin:3px 0 6px;font-size:14px;color:var(--mut)}
+.lib-l{display:flex;flex-wrap:wrap;gap:6px}
+.lib-l a{font-size:13px;font-weight:600;text-decoration:none;border-radius:99px;padding:4px 10px;border:1px solid var(--line);color:var(--ink)}
+.lib-l a.inplan{background:var(--rasp2);border-color:transparent;color:var(--rasp)}
+.lib-l a:hover{border-color:var(--rasp)}
+@media(max-width:900px){.lib-grid{grid-template-columns:minmax(0,1fr)}}
