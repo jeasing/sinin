@@ -14,16 +14,16 @@
   <span class="brand">Kut Thom</span>
   <nav class="tabs" aria-label="Workout days">
     <a href="#day-0"><b>Start</b><span>Know your glutes</span></a>
-    <a href="#day-1"><b>Day 1</b><span>Glutes &amp; quads</span></a>
-    <a href="#day-2"><b>Day 2</b><span>Upper body</span></a>
-    <a href="#day-3"><b>Day 3</b><span>Glutes &amp; Hamstrings</span></a>
+    <a href="#day-1"><b>Day 1</b><span>Maximus &amp; quads</span></a>
+    <a href="#day-2"><b>Day 2</b><span>Back &amp; shoulders</span></a>
+    <a href="#day-3"><b>Day 3</b><span>Maximus &amp; hamstrings</span></a>
     <a href="#day-4"><b>Day 4</b><span>Shoulders &amp; Back</span></a>
     <a href="#day-5"><b>Exercises</b><span>By Glute muscle</span></a>
   </nav>
 </header>
 
 <main id="pages">
-<!-- Start page: written here directly; the day pages and Exercises tab are added by script.js -->
+<!-- All pages are written here. script.js only adds the exercise cards on each Day page and the "In your plan" links on the Exercises page -->
 <section class="page intro" id="day-0">
   <p class="k">Start here</p>
   <h1>Know your glutes</h1>
@@ -48,10 +48,209 @@
       </article>
     </div>
   </div>
-  <div class="next"><a href="#day-1">Start Day 1 · Glutes &amp; quads</a></div>
+</section>
+
+<section class="page" id="day-1" hidden>
+  <div class="head">
+    <h1>Maximus &amp; quads</h1>
+    <p>Mostly the gluteus maximus and the quads. Hip thrusts, split squats, lean-forward abductions and leg presses drive the maximus; split squats, leg presses and leg extensions work the quads.</p>
+    <ul class="chips"><li>5 exercises</li><li>50–60 min</li><li>Rest 60–120 s between sets</li></ul>
+    <div class="steps">
+      <div><b>Warm up</b>10 min incline walk, then wake up the glutes with 2 × 15 glute bridges. Finish with 2 light sets of exercise 1</div>
+      <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
+      <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
+    </div>
+  </div>
+  <!-- Exercise cards for this day are added by script.js (see DAYS there) -->
+  <div class="grid" data-day="1"></div>
+</section>
+
+<section class="page" id="day-2" hidden>
+  <div class="head">
+    <h1>Back &amp; shoulders</h1>
+    <p>Mostly the lats and upper back, with the side and rear shoulders. Pulldowns and rows build the back; lateral raises and face pulls shape the shoulders; curls and pushdowns finish the arms.</p>
+    <ul class="chips"><li>6 exercises</li><li>60–70 min</li><li>Rest 60–120 s between sets</li></ul>
+    <div class="steps">
+      <div><b>Warm up</b>10 min incline walk, then wake up the shoulders with 2 × 15 light dumbbell shoulder presses. Finish with 2 light sets of exercise 1</div>
+      <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
+      <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
+    </div>
+  </div>
+  <!-- Exercise cards for this day are added by script.js (see DAYS there) -->
+  <div class="grid" data-day="2"></div>
+</section>
+
+<section class="page" id="day-3" hidden>
+  <div class="head">
+    <h1>Maximus &amp; hamstrings</h1>
+    <p>Mostly the gluteus maximus and the hamstrings. Thrusts, kickbacks and bridges drive the maximus; Romanian deadlifts and leg curls work the hamstrings.</p>
+    <ul class="chips"><li>5 exercises</li><li>50–60 min</li><li>Rest 60–120 s between sets</li></ul>
+    <div class="steps">
+      <div><b>Warm up</b>10 min incline walk, then wake up the glutes with 2 × 15 glute bridges. Finish with 2 light sets of exercise 1</div>
+      <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
+      <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
+    </div>
+  </div>
+  <!-- Exercise cards for this day are added by script.js (see DAYS there) -->
+  <div class="grid" data-day="3"></div>
+</section>
+
+<section class="page" id="day-4" hidden>
+  <div class="head">
+    <h1>Shoulders &amp; back</h1>
+    <p>Rounded shoulders and a strong back from top to bottom. Presses and raises shape the delts; rows and back extensions build posture.</p>
+    <ul class="chips"><li>6 exercises</li><li>60–70 min</li><li>Rest 60–120 s between sets</li></ul>
+    <div class="steps">
+      <div><b>Warm up</b>10 min incline walk, then wake up the shoulders with 2 × 15 light dumbbell shoulder presses</div>
+      <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
+      <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
+    </div>
+  </div>
+  <!-- Exercise cards for this day are added by script.js (see DAYS there) -->
+  <div class="grid" data-day="4"></div>
+</section>
+
+<section class="page intro" id="day-5" hidden>
+  <p class="k">Exercise library</p>
+  <h1>Exercises by muscle</h1>
+  <p class="lead">More options for each glute muscle. Swap one in when equipment is busy or you want variety.</p>
+  <!-- Items with data-ex are in your plan: script.js adds their "In your plan · Day X" link -->
+  <div class="lib-grid">
+    <section class="lib" style="--c:#c9302c">
+      <div class="exh"><span class="num">1</span><h2>Gluteus maximus</h2></div>
+      <ol>
+        <li data-ex="thrust">
+          <div class="lib-h"><b>Barbell hip thrust</b><span class="eq">Barbell</span></div>
+          <p>Drive through heels, squeeze hard at the top.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=barbell%20hip%20thrust%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li data-ex="rdl">
+          <div class="lib-h"><b>Romanian deadlift</b><span class="eq">Barbell</span></div>
+          <p>Push hips back, soft knees, feel the stretch.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=romanian%20deadlift%20form%20women" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li data-ex="bss">
+          <div class="lib-h"><b>Bulgarian split squat</b><span class="eq">Dumbbells</span></div>
+          <p>Lean torso slightly forward to load the glute.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=bulgarian%20split%20squat%20glute%20focus" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Back squat</b><span class="eq">Barbell</span></div>
+          <p>Sit deep, knees track over toes.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Back%20squat%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Walking lunge</b><span class="eq">Dumbbells</span></div>
+          <p>Long step, front heel pushes you up.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Walking%20lunge%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Step-up</b><span class="eq">Box + dumbbells</span></div>
+          <p>Step onto a knee-high box, don't push off the back foot.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Step-up%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Cable pull-through</b><span class="eq">Cable</span></div>
+          <p>Hinge between the legs, snap hips forward.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Cable%20pull-through%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li data-ex="kick">
+          <div class="lib-h"><b>Cable glute kickback</b><span class="eq">Cable</span></div>
+          <p>Kick back and slightly out, no lower-back arch.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=cable%20glute%20kickback%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li data-ex="bridge">
+          <div class="lib-h"><b>Single-leg glute bridge</b><span class="eq">Bodyweight</span></div>
+          <p>Hips level, pause one second at the top.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=single%20leg%20glute%20bridge%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+      </ol>
+    </section>
+    <section class="lib" style="--c:#e2762b">
+      <div class="exh"><span class="num">2</span><h2>Gluteus medius</h2></div>
+      <ol>
+        <li data-ex="abd">
+          <div class="lib-h"><b>Hip abduction machine</b><span class="eq">Machine</span></div>
+          <p>Push knees out slowly, control the return.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=lean%20forward%20hip%20abduction" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Banded lateral walk</b><span class="eq">Band</span></div>
+          <p>Stay low in a half squat, small side steps.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Banded%20lateral%20walk%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Side-lying leg raise</b><span class="eq">Bodyweight</span></div>
+          <p>Lie on your side, lift the top leg straight up and slightly back.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Side-lying%20leg%20raise%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Clamshell</b><span class="eq">Band</span></div>
+          <p>Heels together, open the top knee like a book.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Clamshell%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Standing cable hip abduction</b><span class="eq">Cable</span></div>
+          <p>Ankle strap, sweep the leg out to the side.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Standing%20cable%20hip%20abduction%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Single-leg Romanian deadlift</b><span class="eq">Dumbbell</span></div>
+          <p>Balance on one leg, keep the pelvis level as you hinge.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Single-leg%20Romanian%20deadlift%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Curtsy lunge</b><span class="eq">Dumbbells</span></div>
+          <p>Step back and across behind you, hips square.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Curtsy%20lunge%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+      </ol>
+    </section>
+    <section class="lib" style="--c:#e4a72d">
+      <div class="exh"><span class="num">3</span><h2>Gluteus minimus</h2></div>
+      <ol>
+        <li data-ex="abd">
+          <div class="lib-h"><b>Hip abduction machine</b><span class="eq">Machine</span></div>
+          <p>Lean forward slightly to bias the deeper fibres.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=lean%20forward%20hip%20abduction" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Fire hydrant</b><span class="eq">Bodyweight</span></div>
+          <p>On hands and knees, lift the bent knee out to the side.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Fire%20hydrant%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Side-lying hip abduction (toes in)</b><span class="eq">Bodyweight</span></div>
+          <p>Side-lying, toes turned slightly down as you lift.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Side-lying%20hip%20abduction%20(toes%20in)%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Banded lateral walk</b><span class="eq">Band</span></div>
+          <p>Stay low, keep tension on the band every step.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Banded%20lateral%20walk%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Side plank with leg lift</b><span class="eq">Bodyweight</span></div>
+          <p>Hold a side plank and raise the top leg.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Side%20plank%20with%20leg%20lift%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+        <li>
+          <div class="lib-h"><b>Lateral step-down</b><span class="eq">Step or box</span></div>
+          <p>Lower the free heel slowly, keep the knee in line.</p>
+          <div class="lib-l"><a href="https://www.youtube.com/results?search_query=Lateral%20step-down%20form" target="_blank" rel="noopener">Video</a></div>
+        </li>
+      </ol>
+    </section>
+  </div>
 </section>
 </main>
-<p class="note">Nham bay oy ban 3 phel phg, Khunyab.</p>
+<footer class="foot">
+  <div class="foot-card">
+    <svg class="foot-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    <p>Nham bay oy ban 3 phel phg, Khunyab.</p>
+  </div>
+  <p class="foot-sign">Train hard, eat well, sleep well - Chab Thom Chab Ban Reab Ka 😘</p>
+</footer>
 
 <script src="script.js"></script>
 </body>
