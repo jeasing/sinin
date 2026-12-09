@@ -1,16 +1,11 @@
 /* Workout 4-Day Split: styles */
-/* VOICE: a calm coach's card: one day at a time, nothing extra.
-   IDEA: a four-tab training logbook; open today's page and follow it top to bottom.
-   PICTURE: the day's key lift animated large, then every exercise drawn with its muscle map.
-   COLOUR and TYPE: raspberry bar, white pages, soft pink plates; Archivo 800 + Inter.
-   LAYOUT: brand + 4 tabs, day header, ordered exercise cards in a 2-column grid that stacks on phones. */
+/* Layout: raspberry tab bar; Start page (anatomy image + muscle cards), four Day pages
+   (header + exercise cards in a 2-column grid that stacks on phones), Exercises tab, footer card. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17121a);--ink:light-dark(#1c1a1f,#f4eef2);--mut:light-dark(#5d5662,#b9adb6);--rasp:light-dark(#c8264f,#e0507a);--rasp2:light-dark(#fbe3ea,#3a1d29);--line:light-dark(#eadde2,#3a3040);--card:light-dark(#fff,#211a25);--plate:light-dark(#fff6f8,#2a1f2e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 a{color:var(--rasp)}
-.fig{position:relative}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -26,7 +21,6 @@ html{scroll-padding-top:72px}
 
 .page{max-width:1240px;margin:0 auto;padding:clamp(16px,2.5vw,28px) max(5vw,16px) clamp(24px,4vw,48px)}
 .head{margin-bottom:clamp(16px,2.5vw,24px)}
-.head .k{color:var(--rasp);font-weight:600;font-size:15px;margin:0 0 6px}
 .head h1{font-size:clamp(32px,4.5vw,46px);font-weight:800}
 .head p{max-width:70ch;margin:8px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
@@ -74,10 +68,6 @@ html{scroll-padding-top:72px}
 .in-card .exh{margin:0}.in-card .num{background:var(--c);width:30px;height:30px;font-size:15px}.in-card h3{font-size:19px}
 .in-card p{margin:6px 0 8px;font-size:15px}
 .in-card .mv{margin:0;padding:8px 10px;border-radius:10px;background:var(--rasp2);font-size:14.5px}.in-card .mv b{color:var(--ink)}
-.in-ex{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.in-ex li{background:var(--rasp2);border-radius:99px;padding:3px 10px;font-size:13.5px}
-.in-ex a{color:var(--ink);font-weight:600;text-decoration:none}.in-ex a:hover{color:var(--rasp)}
-.in-ex span{color:var(--mut);font-size:12px;margin-left:6px}
 @media(max-width:900px){.in-cards{grid-template-columns:minmax(0,1fr)}}
 
 /* Exercise library */
