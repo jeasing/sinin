@@ -61,6 +61,28 @@ const anatomy = document.getElementById('st-anat');
 const image = document.getElementById('st-img');
 const progressBar = document.getElementById('st-bar');
 const rings = [...story.querySelectorAll('.ring')];
+const anatomyPicture = image.querySelector('img');
+
+// Two versions of the same picture: clean for the story (the rings and the
+// muscle list do the explaining), labelled for the static layout
+const PICTURES = {
+  clean: {
+    src: 'images/glute-anatomy-clean.jpg',
+    alt: anatomyPicture.alt,
+  },
+  labelled: {
+    src: 'images/glute-anatomy.jpg',
+    alt: 'Muscle view of the hips from behind, with the pelvis and sacrum, labelling 1 gluteus maximus, the largest glute muscle forming the bulk of the buttock; 2 gluteus medius on the upper outer buttock; 3 gluteus minimus, the deep layer under the medius',
+  },
+};
+
+function usePicture(motion) {
+  const picture = motion ? PICTURES.clean : PICTURES.labelled;
+  if (anatomyPicture.getAttribute('src') !== picture.src) {
+    anatomyPicture.src = picture.src;
+    anatomyPicture.alt = picture.alt;
+  }
+}
 const muscles = [...story.querySelectorAll('.mus')];
 const programCards = [...programGrid.children];
 
@@ -216,6 +238,7 @@ function clearStoryStyles() {
 function applyMotionSetting() {
   const motion = !reduceMotion.matches;
   root.classList.toggle('story-on', motion);
+  usePicture(motion);
   clearStoryStyles();
   onPage(+document.body.dataset.page);
   render();
@@ -242,6 +265,7 @@ addEventListener('pagechange', event => onPage(event.detail));
 reduceMotion.addEventListener('change', applyMotionSetting);
 
 root.classList.toggle('story-on', !reduceMotion.matches);
+usePicture(!reduceMotion.matches);
 render();
 heroEntrance();
 
