@@ -3,68 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kut Thom</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0B0D">
+  <title>GLUTE LAB</title>
 
-  <!-- Fonts: Archivo for headings, Inter for text -->
+  <!-- Fonts: Cormorant Garamond for headlines, Inter for interface and text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Lenis smooth scrolling (optional: the site works the same if it fails to load) -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 </head>
 <body>
 
+  <a class="skip" href="#pages">Skip to content</a>
+
   <!-- ===================================================================
-       Header: title and one tab per page (tab N shows #day-N)
+       Navigation: fixed bar. Links with data-page="N" show page N
+       (#day-N); script.js marks the current one with aria-current.
        =================================================================== -->
-  <header class="bar">
-    <span class="brand">Workout Plan</span>
-    <nav class="tabs" aria-label="Workout days">
-      <a href="#day-0"><b>Start</b><span>Know your glutes</span></a>
-      <a href="#day-1"><b>Day 1</b><span>Maximus &amp; quads</span></a>
-      <a href="#day-2"><b>Day 2</b><span>Back &amp; shoulders</span></a>
-      <a href="#day-3"><b>Day 3</b><span>Maximus &amp; hamstrings</span></a>
-      <a href="#day-4"><b>Day 4</b><span>Shoulders &amp; Back</span></a>
-      <a href="#day-5"><b>Exercises</b><span>By Glute muscle</span></a>
+  <header class="bar" id="bar">
+    <a class="brand" href="#day-0" data-page="0" aria-label="GLUTE LAB, start page">GLUTE <i>LAB</i></a>
+
+    <nav class="tabs" id="menu" aria-label="Main">
+      <a href="#program">Program</a>
+      <a href="#day-1" data-page="1"><b>Day 1</b><span>Maximus &amp; quads</span></a>
+      <a href="#day-2" data-page="2"><b>Day 2</b><span>Back &amp; shoulders</span></a>
+      <a href="#day-3" data-page="3"><b>Day 3</b><span>Maximus &amp; hamstrings</span></a>
+      <a href="#day-4" data-page="4"><b>Day 4</b><span>Shoulders &amp; back</span></a>
+      <a href="#day-5" data-page="5"><b>Exercises</b><span>By glute muscle</span></a>
     </nav>
+
+    <a class="cta" href="#day-1">Start<span class="cta-more"> training</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span>
+    </button>
   </header>
 
   <!-- ===================================================================
        Pages: only one is shown at a time (script.js hides the others)
        =================================================================== -->
-  <main id="pages">
+  <main id="pages" tabindex="-1">
 
-    <!-- Start page ---------------------------------------------------- -->
-    <section class="page intro" id="day-0">
-      <p class="k">Start here</p>
-      <h1>Know your glutes</h1>
-      <p class="lead">Three muscles, three jobs, and the movement that works each one.</p>
+    <!-- Start page ----------------------------------------------------
+         1. Story: a tall track with a sticky full-screen stage. story.js
+            maps scroll progress (0–1) onto the hero and the anatomy.
+            Without JavaScript or with reduced motion it is a plain,
+            stacked layout.
+         2. Program: the four day cards (filled by story.js from the
+            Day pages), in normal page flow. -->
+    <section class="page home" id="day-0">
 
-      <div class="in-wrap">
-        <figure class="in-fig">
-          <img src="images/glute-anatomy.jpg" width="2620" height="1380"
-               alt="Muscle view of the hips from behind, with the pelvis and sacrum, labelling 1 gluteus maximus, the largest glute muscle forming the bulk of the buttock; 2 gluteus medius on the upper outer buttock; 3 gluteus minimus, the deep layer under the medius">
-        </figure>
+      <div class="story" id="story">
+        <div class="stage">
+          <div class="glow" aria-hidden="true"></div>
 
-        <!-- One card per glute muscle: what it does and the movement that works it -->
-        <div class="in-cards">
-          <article class="in-card mus-max">
-            <div class="exh"><span class="num">1</span><h3>Gluteus maximus</h3></div>
-            <p>The big outer muscle. Drives the hips forward and gives the glutes their size.</p>
-            <p class="mv"><b>Hip extension</b>: driving the hips forward from a bent position, like standing up out of a squat or locking out a hip thrust, and swinging the leg straight back behind you.</p>
-          </article>
+          <!-- Anatomy visual: one image; rings mark the muscle being explained -->
+          <figure class="st-fig" id="st-fig">
+            <div class="st-img" id="st-img">
+              <img src="images/glute-anatomy.jpg" width="1344" height="756" fetchpriority="high"
+                   alt="Muscle view of the hips from behind, with the pelvis and sacrum, labelling 1 gluteus maximus, the largest glute muscle forming the bulk of the buttock; 2 gluteus medius on the upper outer buttock; 3 gluteus minimus, the deep layer under the medius">
+              <span class="ring" data-m="1" style="--x:44.6%; --y:56.9%; --r:15%" aria-hidden="true"></span>
+              <span class="ring" data-m="2" style="--x:40.2%; --y:25.1%; --r:10%" aria-hidden="true"></span>
+              <span class="ring" data-m="3" style="--x:69.6%; --y:38.4%; --r:7%" aria-hidden="true"></span>
+            </div>
+          </figure>
 
-          <article class="in-card mus-med">
-            <div class="exh"><span class="num">2</span><h3>Gluteus medius</h3></div>
-            <p>Upper side of the hip. Lifts the leg out and keeps the pelvis level.</p>
-            <p class="mv"><b>Hip abduction</b>: lifting or pushing the leg out to the side. It also fires whenever you stand on one leg, holding the pelvis level in lunges and step-ups.</p>
-          </article>
+          <!-- Section 1: hero -->
+          <div class="st-text st-hero" id="st-hero">
+            <p class="eyebrow">Strength • Form • Progression</p>
+            <h1 class="display">Build your glutes.<br><em>Strengthen your legs.</em></h1>
+            <p class="lead">A structured four-day training program designed to develop stronger glutes, powerful legs, and a balanced physique through purposeful resistance training.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#program">Explore the program <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#day-5">View exercises</a>
+            </div>
+            <p class="scroll-hint" aria-hidden="true"><span></span>Scroll</p>
+          </div>
 
-          <article class="in-card mus-min">
-            <div class="exh"><span class="num">3</span><h3>Gluteus minimus</h3></div>
-            <p>Small and deep, under the medius. Steadies the hip with it.</p>
-            <p class="mv"><b>Abduction with the thigh turned slightly in</b>: side leg lifts with the toes pointing a little down, plus one-leg balance work that keeps the hip joint steady.</p>
-          </article>
+          <!-- Section 2: anatomy. Item N matches ring N; item 4 is the supporting leg muscles -->
+          <div class="st-text st-anat" id="st-anat">
+            <p class="eyebrow">Understand your body</p>
+            <h2 class="display">Know the muscles.<br><em>Master the movement.</em></h2>
+            <p class="lead">Understanding your glute and leg muscles helps you select the right exercises, improve technique, and train with purpose.</p>
+
+            <ol class="mus-list">
+              <li class="mus mus-max" data-m="1">
+                <div class="exh"><span class="num">1</span><h3>Gluteus maximus</h3></div>
+                <div class="mus-body">
+                  <p>The big outer muscle. Drives the hips forward and gives the glutes their size.</p>
+                  <p class="mv"><b>Hip extension</b>: driving the hips forward from a bent position, like standing up out of a squat or locking out a hip thrust, and swinging the leg straight back behind you.</p>
+                </div>
+              </li>
+              <li class="mus mus-med" data-m="2">
+                <div class="exh"><span class="num">2</span><h3>Gluteus medius</h3></div>
+                <div class="mus-body">
+                  <p>Upper side of the hip. Lifts the leg out and keeps the pelvis level.</p>
+                  <p class="mv"><b>Hip abduction</b>: lifting or pushing the leg out to the side. It also fires whenever you stand on one leg, holding the pelvis level in lunges and step-ups.</p>
+                </div>
+              </li>
+              <li class="mus mus-min" data-m="3">
+                <div class="exh"><span class="num">3</span><h3>Gluteus minimus</h3></div>
+                <div class="mus-body">
+                  <p>Small and deep, under the medius. Steadies the hip with it.</p>
+                  <p class="mv"><b>Abduction with the thigh turned slightly in</b>: side leg lifts with the toes pointing a little down, plus one-leg balance work that keeps the hip joint steady.</p>
+                </div>
+              </li>
+              <li class="mus mus-leg" data-m="4">
+                <div class="exh"><span class="num">+</span><h3>Quadriceps &amp; hamstrings</h3></div>
+                <div class="mus-body mus-legs">
+                  <svg viewBox="0 0 120 130" role="img" aria-label="Muscle map: quadriceps on the front of the thigh, hamstrings on the back">
+                    <use href="#body"/><use href="#m-quads" class="hit"/><use href="#m-ham" class="hit"/>
+                  </svg>
+                  <p>The supporting cast. <b>Quadriceps</b> on the front of the thigh straighten the knee in squats, split squats and leg presses. <b>Hamstrings</b> on the back bend the knee and help the glutes extend the hip in Romanian deadlifts and leg curls.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="st-progress" aria-hidden="true"><span id="st-bar"></span></div>
         </div>
       </div>
+
+      <!-- Section 3: the four-day program -->
+      <section class="program" id="program" aria-labelledby="program-title">
+        <p class="eyebrow">Your training plan</p>
+        <h2 class="display" id="program-title">Four days. <em>One stronger you.</em></h2>
+        <p class="lead">A balanced split: two glute-and-leg days and two upper-body days for back, shoulders and posture.</p>
+        <div class="prog-grid" id="prog-grid"></div>
+      </section>
     </section>
 
     <!-- Day pages ------------------------------------------------------
@@ -180,7 +249,7 @@
          One column per glute muscle. Items with data-ex="ID" are in the
          plan: script.js adds their "In your plan · Day N" link. -->
     <section class="page intro" id="day-5" hidden>
-      <p class="k">Exercise library</p>
+      <p class="eyebrow">Exercise library</p>
       <h1>Exercises by muscle</h1>
       <p class="lead">More options for each glute muscle. Swap one in when equipment is busy or you want variety.</p>
 
@@ -388,7 +457,7 @@
     <!-- Picture, number and name, sets × reps -->
     <div class="fig"><img class="pic" data-slot="pic" width="200" height="140" alt=""></div>
     <div class="exh"><span class="num" data-slot="num"></span><h3 data-slot="name"></h3></div>
-    <p class="rx" data-slot="rx"></p>
+    <p class="rx"><span data-slot="rx"></span><span class="eq" data-slot="eq"></span></p>
 
     <!-- Muscle map with the main and support muscles -->
     <div class="tg">
@@ -467,5 +536,6 @@
   <!-- Scripts: data first, then the code that uses it -->
   <script src="exercises.js"></script>
   <script src="script.js"></script>
+  <script src="story.js"></script>
 </body>
 </html>
