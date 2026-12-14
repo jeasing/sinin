@@ -22,6 +22,7 @@ const MUSCLES = {
 
 // One entry per exercise. A Day page shows one with <article class="ex" data-ex="ID"> in index.html.
 //   name: title on the card
+//   equipment: what you need (shown on the card)
 //   img: picture file in images/ (leave out to use ID.svg)
 //   search: words for the YouTube and TikTok video search
 //   main: muscle keys worked most (strong highlight on the map)
@@ -32,6 +33,7 @@ const MUSCLES = {
 const EXERCISES = {
   thrust: {
     name: 'Barbell hip thrust',
+    equipment: 'Barbell + bench',
     img: 'barbell-hip-thrust.jpg',
     search: 'barbell hip thrust form',
     main: ['glute'],
@@ -46,6 +48,7 @@ const EXERCISES = {
   },
   bss: {
     name: 'Bulgarian split squat',
+    equipment: 'Dumbbells + bench',
     img: 'bulgarian-split-squat.jpg',
     search: 'bulgarian split squat glute focus',
     main: ['glute', 'quads'],
@@ -60,6 +63,7 @@ const EXERCISES = {
   },
   press45: {
     name: '45° leg press (feet high)',
+    equipment: 'Leg press machine',
     search: 'leg press feet high glutes',
     main: ['glute', 'quads'],
     support: ['add', 'ham'],
@@ -73,6 +77,7 @@ const EXERCISES = {
   },
   legext: {
     name: 'Leg extension',
+    equipment: 'Leg extension machine',
     search: 'leg extension machine form',
     main: ['quads'],
     support: [],
@@ -86,6 +91,7 @@ const EXERCISES = {
   },
   abd: {
     name: 'Hip abduction machine',
+    equipment: 'Hip abduction machine',
     img: 'abd.jpg',
     search: 'lean forward hip abduction',
     main: ['glute'],
@@ -100,6 +106,7 @@ const EXERCISES = {
   },
   rdl: {
     name: 'Romanian deadlift',
+    equipment: 'Barbell or dumbbells',
     search: 'romanian deadlift form women',
     main: ['glute', 'ham'],
     support: ['back', 'add'],
@@ -113,6 +120,7 @@ const EXERCISES = {
   },
   booty: {
     name: 'Hip thrust machine (booty builder)',
+    equipment: 'Hip thrust machine',
     search: 'hip thrust machine booty builder form',
     main: ['glute'],
     support: ['ham', 'quads', 'gmed'],
@@ -126,6 +134,7 @@ const EXERCISES = {
   },
   curl: {
     name: 'Lying leg curl',
+    equipment: 'Leg curl machine',
     search: 'lying leg curl form',
     main: ['ham'],
     support: ['calf', 'glute'],
@@ -139,6 +148,7 @@ const EXERCISES = {
   },
   kick: {
     name: 'Cable glute kickback',
+    equipment: 'Cable + ankle strap',
     search: 'cable glute kickback form',
     main: ['glute'],
     support: ['ham', 'gmed'],
@@ -152,6 +162,7 @@ const EXERCISES = {
   },
   bridge: {
     name: 'Single-leg glute bridge',
+    equipment: 'Bodyweight',
     search: 'single leg glute bridge form',
     main: ['glute'],
     support: ['ham', 'core'],
@@ -165,6 +176,7 @@ const EXERCISES = {
   },
   pulldown: {
     name: 'Lat pulldown',
+    equipment: 'Cable machine',
     search: 'lat pulldown form',
     main: ['lats'],
     support: ['bi', 'ubk', 'rdelt'],
@@ -178,6 +190,7 @@ const EXERCISES = {
   },
   row: {
     name: 'Seated cable row',
+    equipment: 'Cable machine',
     search: 'seated cable row form',
     main: ['lats', 'ubk'],
     support: ['bi', 'rdelt'],
@@ -191,6 +204,7 @@ const EXERCISES = {
   },
   dbrow: {
     name: 'One-arm dumbbell row',
+    equipment: 'Dumbbell + bench',
     search: 'one arm dumbbell row form',
     main: ['lats', 'ubk'],
     support: ['rdelt', 'bi'],
@@ -204,6 +218,7 @@ const EXERCISES = {
   },
   face: {
     name: 'Face pull',
+    equipment: 'Cable + rope',
     search: 'face pull form',
     main: ['rdelt', 'ubk'],
     support: ['delt'],
@@ -217,6 +232,7 @@ const EXERCISES = {
   },
   lateral: {
     name: 'Dumbbell lateral raise',
+    equipment: 'Dumbbells',
     search: 'dumbbell lateral raise form',
     main: ['delt'],
     support: ['ubk'],
@@ -230,6 +246,7 @@ const EXERCISES = {
   },
   ohp: {
     name: 'Dumbbell shoulder press',
+    equipment: 'Dumbbells + bench',
     search: 'seated dumbbell shoulder press form',
     main: ['delt'],
     support: ['tri', 'ubk'],
@@ -243,6 +260,7 @@ const EXERCISES = {
   },
   knee: {
     name: 'Hanging knee raise (captain\'s chair)',
+    equipment: 'Captain\'s chair',
     search: 'captains chair knee raise form',
     main: ['core'],
     support: [],
@@ -256,6 +274,7 @@ const EXERCISES = {
   },
   bug: {
     name: 'Dead bug',
+    equipment: 'Bodyweight',
     search: 'dead bug exercise form',
     main: ['core'],
     support: [],
@@ -269,6 +288,7 @@ const EXERCISES = {
   },
   side: {
     name: 'Side plank',
+    equipment: 'Bodyweight',
     search: 'side plank proper form',
     main: ['core'],
     support: ['gmed'],
@@ -282,6 +302,7 @@ const EXERCISES = {
   },
   bicurl: {
     name: 'Dumbbell biceps curl',
+    equipment: 'Dumbbells',
     search: 'dumbbell bicep curl form',
     main: ['bi'],
     support: [],
@@ -295,6 +316,7 @@ const EXERCISES = {
   },
   pushdown: {
     name: 'Cable triceps pushdown',
+    equipment: 'Cable + rope or bar',
     search: 'cable tricep pushdown form',
     main: ['tri'],
     support: [],
@@ -308,6 +330,7 @@ const EXERCISES = {
   },
   rfly: {
     name: 'Bent-over reverse fly',
+    equipment: 'Dumbbells',
     search: 'bent over reverse dumbbell fly form',
     main: ['rdelt', 'ubk'],
     support: ['delt'],
@@ -321,6 +344,7 @@ const EXERCISES = {
   },
   backext: {
     name: '45° back extension',
+    equipment: '45° back extension bench',
     search: '45 degree back extension glute form',
     main: ['back'],
     support: ['glute', 'ham'],

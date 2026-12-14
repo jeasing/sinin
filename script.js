@@ -2,6 +2,7 @@
 //   1. Fill in the exercise cards on the Day pages
 //   2. Link Exercises-page items to their card in the plan
 //   3. Show one page at a time (tabs)
+//   4. Mobile menu
 //
 // The markup lives in index.html (card layout: <template id="ex-card">,
 // muscle-map drawing: <svg class="svg-defs">). Exercise data lives in exercises.js.
@@ -38,6 +39,7 @@ function fillCard(card, number) {
   slot('num').textContent = number;
   slot('name').textContent = exercise.name;
   slot('rx').textContent = card.dataset.rx;
+  slot('eq').textContent = exercise.equipment;
 
   // Muscle map: faint support muscles first, then the main muscles on top
   const map = slot('map');
@@ -96,36 +98,92 @@ document.querySelectorAll('li[data-ex]').forEach(item => {
   item.querySelector('.lib-l').prepend(link);
 });
 
-// 3. Tabs: show one page at a time
+// 3. Pages: show one page at a time
 // -----------------------------------------------------------------------------
 // The address decides the page:
-//   #day-N   shows page N (0 = Start, 5 = Exercises)
-//   #dN-I    shows Day N and scrolls to card I
+//   #day-N    shows page N (0 = Start, 5 = Exercises)
+//   #dN-I     shows Day N and scrolls to card I
+//   #program  shows the Start page and scrolls to the four-day program
+// Links with data-page="N" (header) get aria-current on page N.
+// story.js listens for the "pagechange" event and may set window.siteScroll
+// (Lenis) so jumps go through the smooth scroller.
 
-const tabs = [...document.querySelectorAll('.tabs a')];
+const navLinks = [...document.querySelectorAll('a[data-page]')];
 const pages = [...document.querySelectorAll('.page')];
+const bar = document.getElementById('bar');
+
+// Jump to an element (just below the nav), or to the top. The position is
+// worked out here because the browser may already have jumped to the anchor
+// itself, which would throw off Lenis's own element lookup.
+function jumpTo(target) {
+  const y = target ? target.getBoundingClientRect().top + scrollY - bar.offsetHeight - 12 : 0;
+  if (window.siteScroll) {
+    window.siteScroll.scrollTo(y, { immediate: true, force: true });
+  } else {
+    window.scrollTo(0, y);
+  }
+}
 
 function showPage() {
   const match = location.hash.match(/^#d(?:ay-)?(\d+)/);
   const current = match && +match[1] < pages.length ? +match[1] : 0;
 
-  // Show only the current page and mark its tab
+  // Show only the current page and mark its links
   pages.forEach((page, i) => {
     page.hidden = i !== current;
   });
-  tabs.forEach((tab, i) => {
-    if (i === current) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
+  navLinks.forEach(link => {
+    if (+link.dataset.page === current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   });
+  document.body.dataset.page = current;
+  closeMenu();
+  dispatchEvent(new CustomEvent('pagechange', { detail: current }));
 
-  // Scroll to a linked card, otherwise to the top
+  // Scroll to a linked card or section, otherwise to the top
   const target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && !location.hash.startsWith('#day-')) {
-    target.scrollIntoView();
-  } else {
-    window.scrollTo(0, 0);
-  }
+  jumpTo(target && !location.hash.startsWith('#day-') ? target : null);
 }
+
+// 4. Mobile menu: the button shows and hides the nav links on small screens
+// -----------------------------------------------------------------------------
+
+const menuButton = document.querySelector('.menu-btn');
+
+function closeMenu() {
+  bar.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+}
+
+menuButton.addEventListener('click', () => {
+  const open = !bar.classList.contains('open');
+  bar.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+});
+
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && bar.classList.contains('open')) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+
+// Clicking a link to the hash already in the address doesn't fire hashchange:
+// handle it here so "Program" in the nav works twice in a row
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.getAttribute('href') === location.hash) {
+    event.preventDefault();
+    showPage();
+  }
+});
+
+// Nav bar: transparent over the top of the Start page, solid once scrolled
+function updateBar() {
+  bar.classList.toggle('solid', scrollY > 24);
+}
+addEventListener('scroll', updateBar, { passive: true });
+updateBar();
 
 addEventListener('hashchange', showPage);
 showPage();
