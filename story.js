@@ -61,6 +61,7 @@ const anatomy = document.getElementById('st-anat');
 const image = document.getElementById('st-img');
 const progressBar = document.getElementById('st-bar');
 const rings = [...story.querySelectorAll('.ring')];
+const cleanPicture = document.getElementById('st-clean');
 const muscles = [...story.querySelectorAll('.mus')];
 const programCards = [...programGrid.children];
 
@@ -113,6 +114,9 @@ function renderStory() {
   image.style.transformOrigin = `${p.x}% ${p.y}%`;
   image.style.transform = `scale(${p.z.toFixed(4)})`;
   image.style.filter = `brightness(${p.b.toFixed(3)}) saturate(${p.c.toFixed(3)})`;
+
+  // Labels fade out: the clean copy fades in on top before the first ring
+  cleanPicture.style.opacity = ease(range(s, .18, .34)).toFixed(3);
 
   // Hero text out, anatomy text in
   const heroOut = ease(range(s, .1, .24));
@@ -207,7 +211,7 @@ function onPage(page) {
 }
 
 function clearStoryStyles() {
-  for (const el of [hero, anatomy, image, ...programCards]) el.removeAttribute('style');
+  for (const el of [hero, anatomy, image, cleanPicture, ...programCards]) el.removeAttribute('style');
   muscles.forEach(m => m.classList.remove('on'));
   rings.forEach(r => r.classList.remove('on'));
   lastStory = lastActive = -1;

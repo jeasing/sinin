@@ -491,6 +491,20 @@ body:not([data-page="0"]) .bar {
   height: auto;
 }
 
+/* Clean copy of the picture, laid exactly over the labelled one.
+   Only the scroll story shows it (story.js sets its opacity). */
+.st-img .st-clean {
+  position: absolute;
+  inset: 0;
+  display: none;
+  height: 100%;
+  opacity: 0;
+}
+
+.story-on .st-img .st-clean {
+  display: block;
+}
+
 /* Rings: a spotlight on the muscle being explained (story mode only) */
 .ring {
   position: absolute;
