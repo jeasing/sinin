@@ -47,10 +47,8 @@ A tall story container with a sticky full-screen stage. Scroll progress drives t
 ### Section 1 — Hero
 - Eyebrow: `STRENGTH • FORM • PROGRESSION`
 - Headline: `BUILD YOUR GLUTES. STRENGTHEN YOUR LEGS.`
-- Description: `A structured four-day training program designed to develop stronger glutes, powerful legs, and a balanced physique through purposeful resistance training.`
-- Primary button `EXPLORE THE PROGRAM →` scrolls to the program part of the story.
-- Secondary button `VIEW EXERCISES` goes to `#day-5`.
-- Hero visual: see §6 Assets. Until a female-model photo or video is supplied, use a dark typographic hero with red ambient lighting and a scroll-driven zoom into `images/glute-anatomy.jpg`. Do not use the current white-background exercise illustrations in the hero.
+- No description paragraph or buttons: the picture is the focus. The nav's `PROGRAM`, `EXERCISES` and `START TRAINING` links lead on.
+- Hero visual: see §6 Assets. Until a female-model photo or video is supplied, the hero is `images/glute-anatomy.jpg`, large and nearly full brightness, with red ambient lighting; on phones and tablets it fills the top half of the screen. Do not use the white-background exercise illustrations in the hero.
 
 ### Section 2 — Anatomy
 - Eyebrow: `UNDERSTAND YOUR BODY`

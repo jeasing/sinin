@@ -67,7 +67,7 @@ const programCards = [...programGrid.children];
 // Image poses: zoom, focus point (% of the image), brightness, saturation.
 // Focus points are the centres of the rings in index.html.
 const POSE = {
-  hero:  { z: 1.18, x: 50,   y: 62,   b: .4, c: .7 },
+  hero:  { z: 1.06, x: 80,   y: 55,   b: .92, c: 1 },
   whole: { z: 1,    x: 50,   y: 50,   b: 1,  c: 1 },
   max:   { z: 1.45, x: 44.6, y: 56.9, b: 1,  c: 1 },
   med:   { z: 1.6,  x: 40.2, y: 25.1, b: 1,  c: 1 },
@@ -227,7 +227,7 @@ function heroEntrance() {
   if (reduceMotion.matches || document.body.dataset.page !== '0' || scrollY > 0) return;
   const parts = [image, ...hero.children];
   image.animate(
-    [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: image.style.transform || 'scale(1.18)' }],
+    [{ opacity: 0, transform: 'scale(1.2)' }, { opacity: 1, transform: image.style.transform || 'scale(1.06)' }],
     { duration: 1600, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
   );
   parts.slice(1).forEach((el, i) => {

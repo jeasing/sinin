@@ -169,7 +169,7 @@ addEventListener('keydown', event => {
 });
 
 // Clicking a link to the hash already in the address doesn't fire hashchange:
-// handle it here so "Explore the program" works twice in a row
+// handle it here so "Program" in the nav works twice in a row
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link && link.getAttribute('href') === location.hash) {

@@ -148,49 +148,6 @@ img {
   line-height: 1.65;
 }
 
-/* Buttons */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 0 24px;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  font: 600 12.5px/1 var(--sans);
-  letter-spacing: .14em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background .25s, border-color .25s, color .25s;
-}
-
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: var(--primary-light);
-}
-
-.btn-ghost {
-  border-color: rgba(255, 255, 255, .3);
-  color: var(--ink);
-}
-
-.btn-ghost:hover {
-  border-color: var(--ink);
-  background: rgba(255, 255, 255, .06);
-}
-
 /* Skip link: shown only when focused with the keyboard */
 .skip {
   position: fixed;
@@ -511,7 +468,7 @@ body:not([data-page="0"]) .bar {
 }
 
 .st-hero .display {
-  font-size: clamp(44px, 6.2vw, 96px);
+  font-size: clamp(40px, 5vw, 80px);
 }
 
 .st-anat .display {
@@ -637,7 +594,7 @@ body:not([data-page="0"]) .bar {
 @media (min-width: 901px) {
   /* Static layout on wide screens: hero text beside the picture */
   html:not(.story-on) .stage {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
     align-items: center;
   }
 
@@ -669,7 +626,7 @@ body:not([data-page="0"]) .bar {
   position: absolute;
   top: calc(50% + var(--bar) / 2);
   right: 0;
-  width: 60vw;
+  width: 64vw;
   translate: 0 -50%;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   -webkit-mask-composite: source-in;
@@ -683,7 +640,7 @@ body:not([data-page="0"]) .bar {
   top: calc(50% + var(--bar) / 2);
   left: var(--pad);
   z-index: 2;
-  width: min(44vw, 600px);
+  width: min(36vw, 520px);
   translate: 0 -50%;
 }
 
@@ -784,14 +741,24 @@ body:not([data-page="0"]) .bar {
 
 /* Tablets and phones: picture on top, text below */
 @media (max-width: 900px) {
+  /* The picture fills the top half: its box keeps the image's shape (so the
+     rings stay on their muscles) and is cropped at the sides */
   .story-on .st-fig {
     top: var(--bar);
     left: 0;
     width: 100%;
-    max-height: 44svh;
+    height: 48svh;
     translate: none;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  }
+
+  .story-on .st-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 48svh * 1344 / 756);
+    translate: -50% -50%;
   }
 
   .story-on .st-text {
@@ -816,6 +783,13 @@ body:not([data-page="0"]) .bar {
   }
 }
 
+@media (max-width: 900px) {
+  /* Static layout: picture edge to edge */
+  html:not(.story-on) .st-fig {
+    margin: 0 calc(-1 * var(--pad));
+  }
+}
+
 @media (max-width: 600px) {
   .stage {
     gap: 32px;
@@ -836,10 +810,6 @@ body:not([data-page="0"]) .bar {
 
   .story-on .scroll-hint {
     display: none;
-  }
-
-  .actions .btn {
-    flex: 1 1 100%;
   }
 
   .mus-list {
