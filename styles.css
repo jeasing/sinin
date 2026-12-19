@@ -517,14 +517,12 @@ body:not([data-page="0"]) .bar {
     0 0 0 1.5px rgba(255, 255, 255, .8),
     0 0 26px 6px rgba(227, 38, 61, .7),
     0 0 0 200vmax rgba(8, 8, 10, .55); /* dims the rest of the picture */
-  opacity: 0;
+  opacity: 0; /* story.js (GSAP) brings the open one in */
   translate: -50% -50%;
-  transition: opacity .5s;
   pointer-events: none;
 }
 
 .ring.on {
-  opacity: 1;
   animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -588,19 +586,6 @@ body:not([data-page="0"]) .bar {
   font-weight: 600;
 }
 
-.mus-legs {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.mus-legs svg {
-  flex: none;
-  width: 86px;
-  height: auto;
-  margin-top: 10px;
-}
-
 .st-progress {
   display: none;
 }
@@ -617,11 +602,17 @@ body:not([data-page="0"]) .bar {
   }
 
   html:not(.story-on) .mus-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* ---- Story mode ---------------------------------------------------------- */
+/* Hidden until the GSAP entrance takes over (see the script in <head>) */
+.pre-intro .st-hero,
+.pre-intro .st-fig {
+  visibility: hidden;
+}
+
 .story-on .story {
   height: 460vh;
 }
@@ -1213,7 +1204,6 @@ body:not([data-page="0"]) .bar {
 .mus-max { --c: #E3263D; } /* gluteus maximus */
 .mus-med { --c: #E8662E; } /* gluteus medius */
 .mus-min { --c: #D99A2B; } /* gluteus minimus */
-.mus-leg { --c: #6E6E76; } /* supporting leg muscles */
 
 /* 10. Exercises page (library): one column per glute muscle
    -------------------------------------------------------------------------- */
