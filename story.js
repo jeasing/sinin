@@ -1,23 +1,20 @@
-// GLUTE LAB: Start page story and program cards
+// GLUTE LAB: Start page story and program cards (GSAP)
 //   1. Program cards: one per Day page, read from that page (always)
-//   2. Scroll story: progress s (0–1) through the tall #story track drives
-//      the hero, the anatomy zoom, the muscle rings and the muscle list
-//   3. Program card entrances, driven by their own scroll position
-//   4. Hero entrance (Web Animations API) and Lenis smooth scrolling
+//   2. Scroll story: a GSAP timeline scrubbed by ScrollTrigger across the
+//      tall #story track drives the hero, the anatomy zoom, the label fade,
+//      the headlines and the muscle list; GSAP pops the spotlight rings
+//   3. Hero entrance on load, and the program heading and cards on scroll
+//   4. Lenis smooth scrolling, driven by GSAP's ticker
 //
-// Motion only runs when the visitor hasn't asked for reduced motion: it adds
-// class "story-on" to <html>. Without it (or without JavaScript) the Start
-// page is a plain stacked layout with everything visible.
-// Runs after script.js, which has already filled the exercise cards.
+// Motion only runs when the visitor hasn't asked for reduced motion
+// (gsap.matchMedia). The class "story-on" on <html> switches the stacked
+// static layout into the pinned stage; a small script in <head> sets it
+// early to avoid a flash. If GSAP can't load, the static layout stays.
+// Loaded with "defer" after GSAP, so script.js has filled the exercise cards.
 "use strict";
+/* global gsap, ScrollTrigger, SplitText, Lenis, showPage */
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
-
-const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-const lerp = (a, b, t) => a + (b - a) * t;
-const ease = t => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2); // ease-in-out
-const range = (s, from, to) => clamp((s - from) / (to - from)); // 0 before, 1 after
 
 // 1. Program cards
 // -----------------------------------------------------------------------------
@@ -52,206 +49,197 @@ for (const page of document.querySelectorAll('.page[id^="day-"]')) {
   programGrid.append(card);
 }
 
-// 2. Scroll story
-// -----------------------------------------------------------------------------
-
-const story = document.getElementById('story');
-const hero = document.getElementById('st-hero');
-const anatomy = document.getElementById('st-anat');
-const image = document.getElementById('st-img');
-const progressBar = document.getElementById('st-bar');
-const rings = [...story.querySelectorAll('.ring')];
-const cleanPicture = document.getElementById('st-clean');
-const muscles = [...story.querySelectorAll('.mus')];
-const programCards = [...programGrid.children];
-
-// Image poses: zoom, focus point (% of the image), brightness, saturation.
-// Focus points are the centres of the rings in index.html.
-const POSE = {
-  hero:  { z: 1.06, x: 80,   y: 55,   b: .92, c: 1 },
-  whole: { z: 1,    x: 50,   y: 50,   b: 1,  c: 1 },
-  max:   { z: 1.45, x: 44.6, y: 56.9, b: 1,  c: 1 },
-  med:   { z: 1.6,  x: 40.2, y: 25.1, b: 1,  c: 1 },
-  min:   { z: 1.75, x: 69.6, y: 38.4, b: 1,  c: 1 },
-  legs:  { z: 1.35, x: 50,   y: 100,  b: .9, c: 1 },
-};
-
-// [progress, pose]: the image eases from each pose to the next
-const TIMELINE = [
-  [0, POSE.hero], [.12, POSE.hero], [.32, POSE.whole],
-  [.40, POSE.max], [.51, POSE.max],
-  [.56, POSE.med], [.66, POSE.med],
-  [.71, POSE.min], [.80, POSE.min],
-  [.86, POSE.legs], [1, POSE.legs],
-];
-
-// Which muscle-list item is open: [from progress, item number]
-const ACTIVE = [[.37, 1], [.535, 2], [.685, 3], [.83, 4]];
-
-function poseAt(s) {
-  let i = 0;
-  while (i < TIMELINE.length - 2 && s > TIMELINE[i + 1][0]) i++;
-  const [s0, a] = TIMELINE[i];
-  const [s1, b] = TIMELINE[i + 1];
-  const t = ease(range(s, s0, s1));
-  const pose = {};
-  for (const key in a) pose[key] = lerp(a[key], b[key], t);
-  return pose;
+// Without GSAP (blocked or offline) keep the static layout
+if (!window.gsap || !window.ScrollTrigger) {
+  root.classList.remove('story-on', 'pre-intro');
+} else {
+  setUpMotion();
 }
 
-let lastStory = -1;
-let lastActive = -1;
+function setUpMotion() {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
 
-function renderStory() {
-  const top = story.getBoundingClientRect().top;
-  const travel = story.offsetHeight - innerHeight;
-  const s = travel > 0 ? clamp(-top / travel) : 0;
-  if (Math.abs(s - lastStory) < 1e-4) return;
-  lastStory = s;
+  const story = document.getElementById('story');
+  const figure = document.getElementById('st-fig');
+  const image = document.getElementById('st-img');
+  const cleanPicture = document.getElementById('st-clean');
+  const hero = document.getElementById('st-hero');
+  const anatomy = document.getElementById('st-anat');
+  const progressBar = document.getElementById('st-bar');
+  const rings = [...story.querySelectorAll('.ring')];
+  const muscles = [...story.querySelectorAll('.mus')];
+  const program = document.getElementById('program');
+  const programCards = [...programGrid.children];
 
-  // Image
-  const p = poseAt(s);
-  image.style.transformOrigin = `${p.x}% ${p.y}%`;
-  image.style.transform = `scale(${p.z.toFixed(4)})`;
-  image.style.filter = `brightness(${p.b.toFixed(3)}) saturate(${p.c.toFixed(3)})`;
-
-  // Labels fade out: the clean copy fades in on top before the first ring
-  cleanPicture.style.opacity = ease(range(s, .18, .34)).toFixed(3);
-
-  // Hero text out, anatomy text in
-  const heroOut = ease(range(s, .1, .24));
-  hero.style.opacity = 1 - heroOut;
-  hero.style.transform = `translateY(${(-48 * heroOut).toFixed(1)}px)`;
-  hero.style.visibility = heroOut >= 1 ? 'hidden' : 'visible';
-
-  const anatIn = ease(range(s, .24, .36));
-  anatomy.style.opacity = anatIn;
-  anatomy.style.transform = `translateY(${(40 * (1 - anatIn)).toFixed(1)}px)`;
-  anatomy.style.visibility = anatIn <= 0 ? 'hidden' : 'visible';
-
-  // Open muscle and its ring
-  let active = 0;
-  for (const [from, n] of ACTIVE) if (s >= from) active = n;
-  if (active !== lastActive) {
-    lastActive = active;
-    muscles.forEach(m => m.classList.toggle('on', +m.dataset.m === active));
-    rings.forEach(r => r.classList.toggle('on', +r.dataset.m === active));
-    story.dataset.active = active;
-  }
-
-  // Red light warms up through the anatomy part
-  story.style.setProperty('--heat', (.35 + .65 * range(s, .2, .45)).toFixed(3));
-  progressBar.style.transform = `scaleX(${s.toFixed(4)})`;
-}
-
-// 3. Program cards slide in as each one enters the screen (and back out)
-// -----------------------------------------------------------------------------
-
-function renderCards() {
-  const vh = innerHeight;
-  programCards.forEach((card, i) => {
-    const top = card.getBoundingClientRect().top;
-    const t = ease(range(vh - top, vh * .02 + i * 30, vh * .3 + i * 30));
-    card.style.opacity = t.toFixed(3);
-    card.style.transform = `translateY(${(48 * (1 - t)).toFixed(1)}px)`;
-  });
-}
-
-// Frame loop: render once per animation frame after a scroll or resize
-let queued = false;
-
-function render() {
-  queued = false;
-  if (!root.classList.contains('story-on') || document.body.dataset.page !== '0') return;
-  renderStory();
-  renderCards();
-}
-
-function queueRender() {
-  if (!queued) {
-    queued = true;
-    requestAnimationFrame(render);
-  }
-}
-
-addEventListener('scroll', queueRender, { passive: true });
-addEventListener('resize', () => { lastStory = -1; queueRender(); });
-
-// 4. Motion on and off: Lenis, hero entrance, static fallback
-// -----------------------------------------------------------------------------
-
-let lenis = null;
-let lenisFrame = 0;
-
-function startLenis() {
-  if (lenis || !window.Lenis || reduceMotion.matches) return;
-  lenis = new window.Lenis({ lerp: .1, smoothWheel: true });
-  window.siteScroll = lenis;
-  const loop = time => {
-    lenis.raf(time);
-    lenisFrame = requestAnimationFrame(loop);
+  // Image poses: zoom and focus point (% of the image). The focus points are
+  // the centres of the rings in index.html.
+  const POSE = {
+    hero:  { scale: 1.06, transformOrigin: '80% 55%',     filter: 'brightness(0.92)' },
+    whole: { scale: 1,    transformOrigin: '50% 50%',     filter: 'brightness(1)' },
+    max:   { scale: 1.45, transformOrigin: '44.6% 56.9%' },
+    med:   { scale: 1.6,  transformOrigin: '40.2% 25.1%' },
+    min:   { scale: 1.75, transformOrigin: '69.6% 38.4%' },
+    legs:  { scale: 1.35, transformOrigin: '50% 100%',    filter: 'brightness(0.9)' },
   };
-  lenisFrame = requestAnimationFrame(loop);
-}
 
-function stopLenis() {
-  if (!lenis) return;
-  cancelAnimationFrame(lenisFrame);
-  lenis.destroy();
-  lenis = null;
-  window.siteScroll = null;
-}
+  // Which muscle-list item is open: [from timeline progress, item number]
+  const ACTIVE = [[.37, 1], [.535, 2], [.685, 3], [.83, 4]];
 
-// Lenis only on the Start page, where the story is
-function onPage(page) {
-  if (page === 0 && !reduceMotion.matches) startLenis();
-  else stopLenis();
-  lastStory = -1;
-  queueRender();
-}
+  // Split a headline into words that rise out of a mask (screen readers
+  // still read the whole heading)
+  const splitWords = el => (window.SplitText ? new SplitText(el, { type: 'words', mask: 'words' }).words : [el]);
 
-function clearStoryStyles() {
-  for (const el of [hero, anatomy, image, cleanPicture, ...programCards]) el.removeAttribute('style');
-  muscles.forEach(m => m.classList.remove('on'));
-  rings.forEach(r => r.classList.remove('on'));
-  lastStory = lastActive = -1;
-}
+  let lenis = null;
+  const lenisTick = time => lenis && lenis.raf(time * 1000);
 
-function applyMotionSetting() {
-  const motion = !reduceMotion.matches;
-  root.classList.toggle('story-on', motion);
-  clearStoryStyles();
-  onPage(+document.body.dataset.page);
-  render();
-}
+  function startLenis() {
+    if (lenis || !window.Lenis) return;
+    lenis = new Lenis({ lerp: .1, smoothWheel: true, autoRaf: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(lenisTick);
+    gsap.ticker.lagSmoothing(0);
+    window.siteScroll = lenis;
+  }
 
-// Hero entrance: each part fades up in turn. fill "backwards" only holds the
-// start state before each delay, so the scroll styles take over afterwards.
-function heroEntrance() {
-  if (reduceMotion.matches || document.body.dataset.page !== '0' || scrollY > 0) return;
-  const parts = [image, ...hero.children];
-  image.animate(
-    [{ opacity: 0, transform: 'scale(1.2)' }, { opacity: 1, transform: image.style.transform || 'scale(1.06)' }],
-    { duration: 1600, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
-  );
-  parts.slice(1).forEach((el, i) => {
-    el.animate(
-      [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 900, delay: 250 + i * 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' },
-    );
+  function stopLenis() {
+    if (!lenis) return;
+    gsap.ticker.remove(lenisTick);
+    lenis.destroy();
+    lenis = null;
+    window.siteScroll = null;
+  }
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    root.classList.add('story-on');
+
+    // ---- Muscle list and spotlight rings ----------------------------------
+    let active = -1;
+
+    function setActive(n) {
+      if (n === active) return;
+      active = n;
+      story.dataset.active = n;
+      muscles.forEach(item => {
+        const on = +item.dataset.m === n;
+        item.classList.toggle('on', on);
+        if (on) {
+          gsap.fromTo(item.querySelectorAll('.mus-body > *'),
+            { y: 14, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: .55, stagger: .08, delay: .12, ease: 'power3.out', overwrite: true });
+        }
+      });
+      rings.forEach(ring => {
+        const on = +ring.dataset.m === n;
+        ring.classList.toggle('on', on);
+        gsap.to(ring, on
+          ? { autoAlpha: 1, scale: 1, duration: .8, ease: 'back.out(2.2)', overwrite: true }
+          : { autoAlpha: 0, scale: .6, duration: .3, ease: 'power2.in', overwrite: true });
+      });
+    }
+
+    gsap.set(rings, { autoAlpha: 0, scale: .6 });
+    setActive(0);
+
+    // ---- Scroll story timeline (positions are progress, 0–1) --------------
+    const anatomyWords = splitWords(anatomy.querySelector('.display'));
+    gsap.set(image, POSE.hero);
+    gsap.set(story, { '--heat': .35 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: {
+        trigger: story,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: .6,
+        invalidateOnRefresh: true,
+      },
+      onUpdate() {
+        const p = tl.progress();
+        let n = 0;
+        for (const [from, item] of ACTIVE) if (p >= from) n = item;
+        setActive(n);
+      },
+    });
+
+    tl.to(progressBar, { scaleX: 1, ease: 'none', duration: 1 }, 0)
+
+      // Hero out, picture pulls back to the whole view, labels fade away
+      .to(hero, { autoAlpha: 0, y: -60, duration: .14, ease: 'power1.in' }, .10)
+      .to(image, { ...POSE.whole, duration: .20 }, .12)
+      .to(cleanPicture, { opacity: 1, duration: .16, ease: 'none' }, .18)
+      .to(story, { '--heat': 1, duration: .25, ease: 'none' }, .20)
+
+      // Anatomy text in, headline words rise in turn
+      .fromTo(anatomy, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .10, ease: 'power2.out' }, .24)
+      .from(anatomyWords, { yPercent: 110, duration: .06, stagger: .008, ease: 'power3.out' }, .25)
+
+      // Zoom to each muscle in turn, holding while it is explained
+      .to(image, { ...POSE.max, duration: .08 }, .32)
+      .to(image, { ...POSE.med, duration: .05 }, .51)
+      .to(image, { ...POSE.min, duration: .05 }, .66)
+      .to(image, { ...POSE.legs, duration: .06 }, .80);
+
+    // ---- Program heading and cards ----------------------------------------
+    const programWords = splitWords(program.querySelector('.display'));
+    gsap.from(programWords, {
+      yPercent: 110,
+      stagger: .05,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: program, start: 'top 85%', end: 'top 45%', scrub: .6 },
+    });
+    gsap.from(programCards, {
+      y: 70,
+      autoAlpha: 0,
+      stagger: .12,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: programGrid, start: 'top 95%', end: 'top 50%', scrub: .6 },
+    });
+
+    // ---- Hero entrance (only when the page opens at the top) --------------
+    if (document.body.dataset.page === '0' && scrollY < 10) {
+      const heroWords = splitWords(hero.querySelector('.display'));
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from(figure, { autoAlpha: 0, scale: 1.12, duration: 2, clearProps: 'transform,opacity,visibility' }, 0)
+        .from(hero.querySelector('.eyebrow'), { autoAlpha: 0, x: -24, duration: 1.1 }, .3)
+        .from(heroWords, { yPercent: 110, duration: 1.2, stagger: .06 }, .35)
+        .from(hero.querySelector('.scroll-hint'), { autoAlpha: 0, duration: 1 }, 1.1);
+    }
+    root.classList.remove('pre-intro');
+
+    // ---- Lenis on the Start page only -------------------------------------
+    function onPage(page) {
+      if (page === 0) {
+        startLenis();
+        ScrollTrigger.refresh(); // the story's size is 0 while its page is hidden
+      } else {
+        stopLenis();
+      }
+    }
+    const pageListener = event => onPage(event.detail);
+    addEventListener('pagechange', pageListener);
+    onPage(+document.body.dataset.page);
+
+    // Redo a jump to #program or a card now that the story has its height
+    if (location.hash && !location.hash.startsWith('#day-')) showPage(); // from script.js
+
+    // Reduced motion switched on: GSAP reverts every tween and split above;
+    // this puts back the rest
+    return () => {
+      removeEventListener('pagechange', pageListener);
+      stopLenis();
+      muscles.forEach(item => item.classList.remove('on'));
+      rings.forEach(ring => ring.classList.remove('on'));
+      delete story.dataset.active;
+      root.classList.remove('story-on', 'pre-intro');
+    };
+  });
+
+  // No motion: make sure the static layout shows
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    root.classList.remove('story-on', 'pre-intro');
   });
 }
-
-addEventListener('pagechange', event => onPage(event.detail));
-reduceMotion.addEventListener('change', applyMotionSetting);
-
-root.classList.toggle('story-on', !reduceMotion.matches);
-render();
-heroEntrance();
-
-// Lenis loads with "defer": start it once it's there, then redo any jump to
-// #program or a card, since the story track changed the page height
-document.addEventListener('DOMContentLoaded', () => {
-  onPage(+document.body.dataset.page);
-  if (location.hash && !location.hash.startsWith('#day-')) showPage(); // from script.js
-});
