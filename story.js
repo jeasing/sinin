@@ -80,11 +80,10 @@ function setUpMotion() {
     max:   { scale: 1.45, transformOrigin: '44.6% 56.9%' },
     med:   { scale: 1.6,  transformOrigin: '40.2% 25.1%' },
     min:   { scale: 1.75, transformOrigin: '69.6% 38.4%' },
-    legs:  { scale: 1.35, transformOrigin: '50% 100%',    filter: 'brightness(0.9)' },
   };
 
   // Which muscle-list item is open: [from timeline progress, item number]
-  const ACTIVE = [[.37, 1], [.535, 2], [.685, 3], [.83, 4]];
+  const ACTIVE = [[.37, 1], [.59, 2], [.80, 3]];
 
   // Split a headline into words that rise out of a mask (screen readers
   // still read the whole heading)
@@ -179,9 +178,8 @@ function setUpMotion() {
 
       // Zoom to each muscle in turn, holding while it is explained
       .to(image, { ...POSE.max, duration: .08 }, .32)
-      .to(image, { ...POSE.med, duration: .05 }, .51)
-      .to(image, { ...POSE.min, duration: .05 }, .66)
-      .to(image, { ...POSE.legs, duration: .06 }, .80);
+      .to(image, { ...POSE.med, duration: .06 }, .56)
+      .to(image, { ...POSE.min, duration: .06 }, .77);
 
     // ---- Program heading and cards ----------------------------------------
     const programWords = splitWords(program.querySelector('.display'));

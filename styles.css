@@ -586,19 +586,6 @@ body:not([data-page="0"]) .bar {
   font-weight: 600;
 }
 
-.mus-legs {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.mus-legs svg {
-  flex: none;
-  width: 86px;
-  height: auto;
-  margin-top: 10px;
-}
-
 .st-progress {
   display: none;
 }
@@ -615,7 +602,7 @@ body:not([data-page="0"]) .bar {
   }
 
   html:not(.story-on) .mus-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1217,7 +1204,6 @@ body:not([data-page="0"]) .bar {
 .mus-max { --c: #E3263D; } /* gluteus maximus */
 .mus-med { --c: #E8662E; } /* gluteus medius */
 .mus-min { --c: #D99A2B; } /* gluteus minimus */
-.mus-leg { --c: #6E6E76; } /* supporting leg muscles */
 
 /* 10. Exercises page (library): one column per glute muscle
    -------------------------------------------------------------------------- */

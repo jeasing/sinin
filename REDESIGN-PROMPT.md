@@ -56,7 +56,7 @@ A tall story container with a sticky full-screen stage. Scroll progress drives t
 - Description: `Understanding your glute and leg muscles helps you select the right exercises, improve technique, and train with purpose.`
 - Visual: `images/glute-anatomy.jpg` (already dark background, posterior view, pelvis and sacrum).
 - That image already has the labels 1 maximus, 2 medius, 3 minimus baked in. Either show it as-is and animate the three existing muscle cards (maximus, medius, minimus, with their movement text from the current Start page) in sync with scroll, or use an unlabelled version if one is supplied and draw HTML/SVG leader lines over it. Do not draw a second set of labels on top of the baked-in ones.
-- Quadriceps and hamstrings: no anatomy image exists for them. Use the existing SVG muscle map (`#m-quads`, `#m-ham`) as a small supporting visual, or add a leg anatomy image only once the user supplies one.
+- Quadriceps and hamstrings: not part of the story (removed at the owner's request); the exercise cards' muscle maps still show them.
 - No layer-separation animation of the image itself (it is a single flat picture); the animation is zoom, pan, highlight and label reveal.
 
 ### Section 3 — Your training program
