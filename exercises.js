@@ -63,6 +63,7 @@ const EXERCISES = {
   },
   press45: {
     name: '45° leg press (feet high)',
+    img: 'press45.jpeg',
     equipment: 'Leg press machine',
     search: 'leg press feet high glutes',
     main: ['glute', 'quads'],
@@ -77,6 +78,7 @@ const EXERCISES = {
   },
   legext: {
     name: 'Leg extension',
+    img: 'legext.jpeg',
     equipment: 'Leg extension machine',
     search: 'leg extension machine form',
     main: ['quads'],
@@ -106,6 +108,7 @@ const EXERCISES = {
   },
   rdl: {
     name: 'Romanian deadlift',
+    img: 'rdl.jpeg',
     equipment: 'Barbell or dumbbells',
     search: 'romanian deadlift form women',
     main: ['glute', 'ham'],
@@ -120,6 +123,7 @@ const EXERCISES = {
   },
   booty: {
     name: 'Hip thrust machine (booty builder)',
+    img: 'booty.jpeg',
     equipment: 'Hip thrust machine',
     search: 'hip thrust machine booty builder form',
     main: ['glute'],
@@ -134,6 +138,7 @@ const EXERCISES = {
   },
   curl: {
     name: 'Lying leg curl',
+    img: 'curl.jpeg',
     equipment: 'Leg curl machine',
     search: 'lying leg curl form',
     main: ['ham'],
@@ -148,6 +153,7 @@ const EXERCISES = {
   },
   kick: {
     name: 'Cable glute kickback',
+    img: 'kick.jpeg',
     equipment: 'Cable + ankle strap',
     search: 'cable glute kickback form',
     main: ['glute'],
@@ -162,6 +168,7 @@ const EXERCISES = {
   },
   bridge: {
     name: 'Single-leg glute bridge',
+    img: 'bridge.jpeg',
     equipment: 'Bodyweight',
     search: 'single leg glute bridge form',
     main: ['glute'],
@@ -190,6 +197,7 @@ const EXERCISES = {
   },
   row: {
     name: 'Seated cable row',
+    img: 'row.jpeg',
     equipment: 'Cable machine',
     search: 'seated cable row form',
     main: ['lats', 'ubk'],
@@ -204,6 +212,7 @@ const EXERCISES = {
   },
   dbrow: {
     name: 'One-arm dumbbell row',
+    img: 'dbrow.jpeg',
     equipment: 'Dumbbell + bench',
     search: 'one arm dumbbell row form',
     main: ['lats', 'ubk'],
@@ -218,6 +227,7 @@ const EXERCISES = {
   },
   face: {
     name: 'Face pull',
+    img: 'face.jpeg',
     equipment: 'Cable + rope',
     search: 'face pull form',
     main: ['rdelt', 'ubk'],
@@ -232,6 +242,7 @@ const EXERCISES = {
   },
   lateral: {
     name: 'Dumbbell lateral raise',
+    img: 'lateral.jpeg',
     equipment: 'Dumbbells',
     search: 'dumbbell lateral raise form',
     main: ['delt'],
@@ -260,6 +271,7 @@ const EXERCISES = {
   },
   knee: {
     name: 'Hanging knee raise (captain\'s chair)',
+    img: 'knee.jpeg',
     equipment: 'Captain\'s chair',
     search: 'captains chair knee raise form',
     main: ['core'],
@@ -274,6 +286,7 @@ const EXERCISES = {
   },
   bug: {
     name: 'Dead bug',
+    img: 'bug.jpeg',
     equipment: 'Bodyweight',
     search: 'dead bug exercise form',
     main: ['core'],
@@ -288,6 +301,7 @@ const EXERCISES = {
   },
   side: {
     name: 'Side plank',
+    img: 'side.jpeg',
     equipment: 'Bodyweight',
     search: 'side plank proper form',
     main: ['core'],
@@ -302,6 +316,7 @@ const EXERCISES = {
   },
   bicurl: {
     name: 'Dumbbell biceps curl',
+    img: 'bicurl.jpeg',
     equipment: 'Dumbbells',
     search: 'dumbbell bicep curl form',
     main: ['bi'],
@@ -329,21 +344,23 @@ const EXERCISES = {
     avoid: 'Letting the elbows drift forward and turning it into a press.',
   },
   rfly: {
-    name: 'Bent-over reverse fly',
-    equipment: 'Dumbbells',
-    search: 'bent over reverse dumbbell fly form',
-    main: ['rdelt', 'ubk'],
-    support: ['delt'],
+    name: 'Reverse rear delt fly',
+    img: 'rfly.jpeg',
+    equipment: 'Rear delt fly machine (reverse pec deck)',
+    search: 'reverse pec deck rear delt fly machine form',
+    main: ['rdelt'],
+    support: ['ubk'],
     how: [
-      'Hold light dumbbells, hinge forward with a flat back until your chest is nearly parallel to the floor',
-      'Let the arms hang with a slight bend in the elbows',
-      'Raise the arms out to the sides to shoulder height, squeeze your shoulder blades, lower slowly',
+      'Sit facing the pad, chest against it, handles at shoulder height with palms facing in or down',
+      'Keep a slight bend in the elbows and your shoulders down, away from your ears',
+      'Sweep the arms back and out until they are in line with your body, pause, then return slowly',
     ],
-    tip: 'Go light: rear delts are small and tire fast.',
-    avoid: 'Jerking the weights up by lifting your torso.',
+    tip: 'Lead with the elbows and stop when your arms are level with your body.',
+    avoid: 'Squeezing the shoulder blades hard together: that moves the work off the rear delts.',
   },
   backext: {
     name: '45° back extension',
+    img: 'backext.jpeg',
     equipment: '45° back extension bench',
     search: '45 degree back extension glute form',
     main: ['back'],

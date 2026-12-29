@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B0B0D">
-  <title>GLUTE LAB</title>
+  <title>Sinin</title>
 
   <!-- Fonts: Cormorant Garamond for headlines, Inter for interface and text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,13 +14,16 @@
   <link rel="stylesheet" href="styles.css">
 
   <!-- Scroll story: switch the Start page into story mode before the first
-       paint (unless reduced motion is on). "pre-intro" hides the hero until
-       its entrance animation starts; the timeout is a safety net. story.js
-       undoes both if GSAP can't load. -->
+       paint, unless reduced motion is on or the screen is too short for the
+       pinned stage (phones turned sideways): keep this query the same as
+       STORY_MEDIA in story.js. "pre-intro" hides the hero until its entrance
+       animation starts; the timeout is a safety net. story.js undoes both if
+       GSAP can't load. -->
   <script>
     (function () {
       var root = document.documentElement;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 540px), '
+        + '(prefers-reduced-motion: no-preference) and (min-height: 620px)').matches) return;
       root.classList.add('story-on', 'pre-intro');
       setTimeout(function () { root.classList.remove('pre-intro'); }, 3000);
     })();
@@ -41,7 +44,7 @@
        (#day-N); script.js marks the current one with aria-current.
        =================================================================== -->
   <header class="bar" id="bar">
-    <a class="brand" href="#day-0" data-page="0" aria-label="GLUTE LAB, start page">GLUTE <i>LAB</i></a>
+    <a class="brand" href="#day-0" data-page="0" aria-label="Sinin, start page">S<span class="dot-i">ı</span>n<span class="dot-i">ı</span>n</a>
 
     <nav class="tabs" id="menu" aria-label="Main">
       <a href="#program">Program</a>
@@ -152,6 +155,7 @@
     <!-- Day 1 -->
     <section class="page" id="day-1" hidden>
       <div class="head">
+        <div class="eyebrow">Day 1</div>
         <h1>Maximus &amp; quads</h1>
         <p>Mostly the gluteus maximus and the quads. Hip thrusts, split squats, lean-forward abductions and leg presses drive the maximus; split squats, leg presses and leg extensions work the quads.</p>
         <ul class="chips">
@@ -160,7 +164,7 @@
           <li>Rest 60–120 s between sets</li>
         </ul>
         <div class="steps">
-          <div><b>Warm up</b>10 min incline walk, then wake up the glutes with 2 × 15 glute bridges. Finish with 2 light sets of exercise 1</div>
+          <div><b>Warm up</b>10 min incline walk at incline 10, then wake up the glutes with 2 × 15 glute bridges. Finish with 2 sets of hip thrusts with just the strap or no weight</div>
           <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
           <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
         </div>
@@ -177,6 +181,7 @@
     <!-- Day 2 -->
     <section class="page" id="day-2" hidden>
       <div class="head">
+        <div class="eyebrow">Day 2</div>
         <h1>Back &amp; shoulders</h1>
         <p>Mostly the lats and upper back, with the side and rear shoulders. Pulldowns and rows build the back; lateral raises and face pulls shape the shoulders; curls and pushdowns finish the arms.</p>
         <ul class="chips">
@@ -185,7 +190,7 @@
           <li>Rest 60–120 s between sets</li>
         </ul>
         <div class="steps">
-          <div><b>Warm up</b>10 min incline walk, then wake up the shoulders with 2 × 15 light dumbbell shoulder presses. Finish with 2 light sets of exercise 1</div>
+          <div><b>Warm up</b>10 min incline walk at incline 10, then wake up the shoulders with 2 × 15 light dumbbell shoulder presses. Finish with 2 light sets of exercise 1</div>
           <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
           <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
         </div>
@@ -203,6 +208,7 @@
     <!-- Day 3 -->
     <section class="page" id="day-3" hidden>
       <div class="head">
+        <div class="eyebrow">Day 3</div>
         <h1>Maximus &amp; hamstrings</h1>
         <p>Mostly the gluteus maximus and the hamstrings. Thrusts, kickbacks and bridges drive the maximus; Romanian deadlifts and leg curls work the hamstrings.</p>
         <ul class="chips">
@@ -211,7 +217,7 @@
           <li>Rest 60–120 s between sets</li>
         </ul>
         <div class="steps">
-          <div><b>Warm up</b>10 min incline walk, then wake up the glutes with 2 × 15 glute bridges. Finish with 2 light sets of exercise 1</div>
+          <div><b>Warm up</b>10 min incline walk (incline 10)<br>with 2 × 15 deep squats (resistance band)</div>
           <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
           <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
         </div>
@@ -219,15 +225,16 @@
       <div class="grid">
         <article class="ex" id="d3-1" data-ex="rdl" data-rx="4 × 8–10 reps"></article>
         <article class="ex" id="d3-2" data-ex="booty" data-rx="3 × 10–12 reps"></article>
-        <article class="ex" id="d3-3" data-ex="curl" data-rx="3 × 10–12 reps"></article>
-        <article class="ex" id="d3-4" data-ex="kick" data-rx="3 × 12–15 reps per leg"></article>
-        <article class="ex" id="d3-5" data-ex="bridge" data-rx="2 × 12–15 reps per leg"></article>
+        <article class="ex" id="d3-3" data-ex="bridge" data-rx="2 × 12–15 reps per leg"></article>
+        <article class="ex" id="d3-4" data-ex="curl" data-rx="3 × 10–12 reps"></article>
+        <article class="ex" id="d3-5" data-ex="kick" data-rx="3 × 12–15 reps per leg"></article>
       </div>
     </section>
 
     <!-- Day 4 -->
     <section class="page" id="day-4" hidden>
       <div class="head">
+        <div class="eyebrow">Day 4</div>
         <h1>Shoulders &amp; back</h1>
         <p>Rounded shoulders and a strong back from top to bottom. Presses and raises shape the delts; rows and back extensions build posture.</p>
         <ul class="chips">
@@ -236,17 +243,17 @@
           <li>Rest 60–120 s between sets</li>
         </ul>
         <div class="steps">
-          <div><b>Warm up</b>10 min incline walk, then wake up the shoulders with 2 × 15 light dumbbell shoulder presses</div>
+          <div><b>Warm up</b>10 min incline walk at incline 10, then wake up the shoulders with 2 × 15 light dumbbell shoulder presses</div>
           <div><b>Effort</b>Finish each set with 1–3 reps left in the tank</div>
           <div><b>Progress</b>All sets at the top of the range? Add weight next time</div>
         </div>
       </div>
       <div class="grid">
         <article class="ex" id="d4-1" data-ex="ohp" data-rx="4 × 8–10 reps"></article>
-        <article class="ex" id="d4-2" data-ex="dbrow" data-rx="4 × 10 reps per arm"></article>
-        <article class="ex" id="d4-3" data-ex="lateral" data-rx="4 × 12–15 reps"></article>
-        <article class="ex" id="d4-4" data-ex="rfly" data-rx="3 × 12–15 reps"></article>
-        <article class="ex" id="d4-5" data-ex="face" data-rx="4 × 12–15 reps"></article>
+        <article class="ex" id="d4-2" data-ex="lateral" data-rx="4 × 12–15 reps"></article>
+        <article class="ex" id="d4-3" data-ex="rfly" data-rx="3 × 12–15 reps"></article>
+        <article class="ex" id="d4-4" data-ex="face" data-rx="4 × 12–15 reps"></article>
+        <article class="ex" id="d4-5" data-ex="dbrow" data-rx="4 × 10 reps per arm"></article>
         <article class="ex" id="d4-6" data-ex="backext" data-rx="3 × 10–12 reps"></article>
       </div>
     </section>
@@ -446,10 +453,10 @@
        =================================================================== -->
   <footer class="foot">
     <div class="foot-card">
+      <p>Kom Nham Carbs Jren Pek, Khunyab</p>
       <svg class="foot-heart" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>
       </svg>
-      <p>Nham bay oy ban 3 phel phg, Khunyab.</p>
     </div>
     <p class="foot-sign">Train hard, eat well, sleep well - Chab Thom Na Baby 😘</p>
   </footer>
@@ -495,21 +502,16 @@
   <svg class="svg-defs" aria-hidden="true">
     <defs>
       <g id="body">
-        <g fill="var(--line)" stroke="var(--mut)" stroke-width=".6">
-          <!-- Front view (centred at x=30): head, torso, arms, legs -->
-          <circle cx="30" cy="10" r="6"/>
-          <rect x="18" y="18" width="24" height="36" rx="6"/>
-          <rect x="13" y="20" width="4" height="30" rx="2"/>
-          <rect x="43" y="20" width="4" height="30" rx="2"/>
-          <rect x="18" y="52" width="11" height="62" rx="5"/>
-          <rect x="31" y="52" width="11" height="62" rx="5"/>
-          <!-- Back view (centred at x=90): head, torso, arms, legs -->
-          <circle cx="90" cy="10" r="6"/>
-          <rect x="78" y="18" width="24" height="36" rx="6"/>
-          <rect x="73" y="20" width="4" height="30" rx="2"/>
-          <rect x="103" y="20" width="4" height="30" rx="2"/>
-          <rect x="78" y="52" width="11" height="62" rx="5"/>
-          <rect x="91" y="52" width="11" height="62" rx="5"/>
+        <!-- Front view (x=30) and back view (x=90): grey figure with faint muscle lines -->
+        <g fill="#BDBDC3" stroke="#6E6E77" stroke-width=".6" stroke-linejoin="round">
+          <ellipse cx="30" cy="9" rx="5" ry="6.2"/>
+          <path d="M32.6 15.5C33.7 15.5 32.2 17.1 33.2 17.6C34.2 18.2 36.9 18.2 38.5 18.8C40.1 19.4 41.6 20.1 42.6 21.2C43.6 22.3 44.0 23.8 44.4 25.6C44.8 27.4 44.9 29.6 45.2 32.0C45.5 34.4 45.9 37.3 46.3 40.0C46.7 42.7 47.2 45.4 47.6 48.0C48.0 50.6 48.4 53.6 48.8 55.5C49.2 57.4 50.1 58.2 50.2 59.5C50.3 60.8 50.0 62.9 49.6 63.5C49.2 64.1 48.1 64.0 47.6 63.2C47.1 62.4 47.0 60.6 46.6 58.5C46.2 56.4 45.7 53.1 45.2 50.5C44.7 47.9 44.0 45.4 43.6 43.0C43.2 40.6 43.0 38.3 42.6 36.0C42.2 33.7 41.4 29.3 41.0 29.0C40.6 28.7 40.6 31.8 40.3 34.0C40.0 36.2 39.0 39.3 39.0 42.0C39.0 44.7 40.2 47.3 40.6 50.0C41.0 52.7 41.5 55.0 41.6 58.0C41.7 61.0 41.5 64.6 41.2 68.0C40.9 71.4 39.8 75.5 39.6 78.5C39.4 81.5 39.9 83.1 39.8 86.0C39.7 88.9 39.6 92.5 39.2 96.0C38.8 99.5 37.5 104.2 37.4 107.0C37.3 109.8 38.9 111.3 38.8 112.5C38.7 113.7 37.5 114.0 36.6 114.2C35.7 114.4 33.9 114.6 33.4 113.6C32.9 112.6 33.7 110.8 33.6 108.0C33.5 105.2 33.1 100.5 33.0 97.0C32.9 93.5 33.3 90.0 33.2 87.0C33.1 84.0 32.6 82.2 32.4 79.0C32.2 75.8 32.1 71.3 31.8 68.0C31.5 64.7 31.2 59.0 30.6 59.0C30.0 59.0 28.7 64.7 28.2 68.0C27.7 71.3 27.8 75.8 27.6 79.0C27.4 82.2 26.9 84.0 26.8 87.0C26.7 90.0 27.1 93.5 27.0 97.0C26.9 100.5 26.5 105.2 26.4 108.0C26.3 110.8 27.1 112.6 26.6 113.6C26.1 114.6 24.3 114.4 23.4 114.2C22.5 114.0 21.3 113.7 21.2 112.5C21.1 111.3 22.7 109.8 22.6 107.0C22.5 104.2 21.2 99.5 20.8 96.0C20.4 92.5 20.3 88.9 20.2 86.0C20.1 83.1 20.6 81.5 20.4 78.5C20.2 75.5 19.1 71.4 18.8 68.0C18.5 64.6 18.3 61.0 18.4 58.0C18.5 55.0 19.0 52.7 19.4 50.0C19.8 47.3 20.9 44.7 21.0 42.0C21.1 39.3 20.0 36.2 19.7 34.0C19.4 31.8 19.4 28.7 19.0 29.0C18.6 29.3 17.8 33.7 17.4 36.0C17.0 38.3 16.8 40.6 16.4 43.0C16.0 45.4 15.3 47.9 14.8 50.5C14.3 53.1 13.8 56.4 13.4 58.5C13.0 60.6 12.9 62.4 12.4 63.2C11.9 64.0 10.8 64.1 10.4 63.5C10.0 62.9 9.7 60.8 9.8 59.5C9.9 58.2 10.8 57.4 11.2 55.5C11.6 53.6 12.0 50.6 12.4 48.0C12.8 45.4 13.3 42.7 13.7 40.0C14.1 37.3 14.5 34.4 14.8 32.0C15.1 29.6 15.2 27.4 15.6 25.6C16.0 23.8 16.4 22.3 17.4 21.2C18.4 20.1 19.9 19.4 21.5 18.8C23.1 18.2 24.9 18.2 26.8 17.6C28.7 17.1 31.5 15.5 32.6 15.5Z"/>
+          <ellipse cx="90" cy="9" rx="5" ry="6.2"/>
+          <path d="M92.6 15.5C93.7 15.5 92.2 17.1 93.2 17.6C94.2 18.2 96.9 18.2 98.5 18.8C100.1 19.4 101.6 20.1 102.6 21.2C103.6 22.3 104.0 23.8 104.4 25.6C104.8 27.4 104.9 29.6 105.2 32.0C105.5 34.4 105.9 37.3 106.3 40.0C106.7 42.7 107.2 45.4 107.6 48.0C108.0 50.6 108.4 53.6 108.8 55.5C109.2 57.4 110.1 58.2 110.2 59.5C110.3 60.8 110.0 62.9 109.6 63.5C109.2 64.1 108.1 64.0 107.6 63.2C107.1 62.4 107.0 60.6 106.6 58.5C106.2 56.4 105.7 53.1 105.2 50.5C104.7 47.9 104.0 45.4 103.6 43.0C103.2 40.6 103.0 38.3 102.6 36.0C102.2 33.7 101.4 29.3 101.0 29.0C100.6 28.7 100.6 31.8 100.3 34.0C100.0 36.2 99.0 39.3 99.0 42.0C99.0 44.7 100.2 47.3 100.6 50.0C101.0 52.7 101.5 55.0 101.6 58.0C101.7 61.0 101.5 64.6 101.2 68.0C100.9 71.4 99.8 75.5 99.6 78.5C99.4 81.5 99.9 83.1 99.8 86.0C99.7 88.9 99.6 92.5 99.2 96.0C98.8 99.5 97.5 104.2 97.4 107.0C97.3 109.8 98.9 111.3 98.8 112.5C98.7 113.7 97.5 114.0 96.6 114.2C95.7 114.4 93.9 114.6 93.4 113.6C92.9 112.6 93.7 110.8 93.6 108.0C93.5 105.2 93.1 100.5 93.0 97.0C92.9 93.5 93.3 90.0 93.2 87.0C93.1 84.0 92.6 82.2 92.4 79.0C92.2 75.8 92.1 71.3 91.8 68.0C91.5 64.7 91.2 59.0 90.6 59.0C90.0 59.0 88.7 64.7 88.2 68.0C87.7 71.3 87.8 75.8 87.6 79.0C87.4 82.2 86.9 84.0 86.8 87.0C86.7 90.0 87.1 93.5 87.0 97.0C86.9 100.5 86.5 105.2 86.4 108.0C86.3 110.8 87.1 112.6 86.6 113.6C86.1 114.6 84.3 114.4 83.4 114.2C82.5 114.0 81.3 113.7 81.2 112.5C81.1 111.3 82.7 109.8 82.6 107.0C82.5 104.2 81.2 99.5 80.8 96.0C80.4 92.5 80.3 88.9 80.2 86.0C80.1 83.1 80.6 81.5 80.4 78.5C80.2 75.5 79.1 71.4 78.8 68.0C78.5 64.6 78.3 61.0 78.4 58.0C78.5 55.0 79.0 52.7 79.4 50.0C79.8 47.3 81.0 44.7 81.0 42.0C81.0 39.3 80.0 36.2 79.7 34.0C79.4 31.8 79.4 28.7 79.0 29.0C78.6 29.3 77.8 33.7 77.4 36.0C77.0 38.3 76.8 40.6 76.4 43.0C76.0 45.4 75.3 47.9 74.8 50.5C74.3 53.1 73.8 56.4 73.4 58.5C73.0 60.6 72.9 62.4 72.4 63.2C71.9 64.0 70.8 64.1 70.4 63.5C70.0 62.9 69.7 60.8 69.8 59.5C69.9 58.2 70.8 57.4 71.2 55.5C71.6 53.6 72.0 50.6 72.4 48.0C72.8 45.4 73.3 42.7 73.7 40.0C74.1 37.3 74.5 34.4 74.8 32.0C75.1 29.6 75.2 27.4 75.6 25.6C76.0 23.8 76.4 22.3 77.4 21.2C78.4 20.1 79.9 19.4 81.5 18.8C83.1 18.2 85.0 18.2 86.8 17.6C88.6 17.1 91.5 15.5 92.6 15.5Z"/>
+        </g>
+        <g fill="none" stroke="#7E7E87" stroke-width=".45" stroke-linecap="round">
+          <path d="M30.4 21.5C31.1 21.6 33.0 21.5 34.5 21.8C36.0 22.1 38.4 23.2 39.2 23.5M29.6 21.5C28.9 21.6 27.0 21.5 25.5 21.8C24.0 22.1 21.6 23.2 20.8 23.5M30.4 27.8C31.1 28.1 33.3 29.7 34.8 29.6C36.3 29.5 38.6 27.8 39.4 27.4M29.6 27.8C28.9 28.1 26.7 29.7 25.2 29.6C23.7 29.5 21.4 27.8 20.6 27.4M30.0 30.0C30.0 33.7 30.0 48.3 30.0 52.0M30.3 37.5C31.0 37.4 33.9 37.1 34.6 37.0M29.7 37.5C29.0 37.4 26.1 37.1 25.4 37.0M30.3 43.5C31.0 43.4 33.7 43.1 34.4 43.0M29.7 43.5C29.0 43.4 26.3 43.1 25.6 43.0M35.4 79.5C35.7 79.8 36.7 81.5 37.2 81.5C37.7 81.5 38.4 80.1 38.6 79.8M24.6 79.5C24.3 79.8 23.3 81.5 22.8 81.5C22.3 81.5 21.6 80.1 21.4 79.8"/>
+          <path d="M90.0 17.5C90.0 23.2 90.0 46.2 90.0 52.0M93.4 23.0C94.1 22.9 96.8 21.5 97.6 22.4C98.4 23.3 98.9 27.4 98.4 28.6C97.9 29.8 95.2 29.6 94.6 29.8M86.6 23.0C85.9 22.9 83.2 21.5 82.4 22.4C81.6 23.3 81.1 27.4 81.6 28.6C82.1 29.8 84.8 29.6 85.4 29.8M90.3 62.4C91.0 62.6 93.3 63.7 94.8 63.6C96.3 63.5 98.5 62.3 99.2 62.0M89.7 62.4C89.0 62.6 86.7 63.7 85.2 63.6C83.7 63.5 81.5 62.3 80.8 62.0M95.2 80.6C95.5 80.8 96.6 81.7 97.2 81.6C97.8 81.5 98.5 80.4 98.8 80.2M84.8 80.6C84.5 80.8 83.4 81.7 82.8 81.6C82.2 81.5 81.5 80.4 81.2 80.2"/>
         </g>
         <!-- Labels under each view -->
         <g font-size="8" text-anchor="middle" fill="var(--mut)">
@@ -519,23 +521,23 @@
       </g>
 
       <!-- Muscles seen from the front -->
-      <g id="m-delt"><ellipse cx="15" cy="23" rx="3.2" ry="4.5"/><ellipse cx="45" cy="23" rx="3.2" ry="4.5"/></g> <!-- shoulders -->
-      <g id="m-bi"><ellipse cx="15" cy="35" rx="2.2" ry="6"/><ellipse cx="45" cy="35" rx="2.2" ry="6"/></g> <!-- biceps -->
-      <g id="m-core"><ellipse cx="30" cy="40" rx="6" ry="9"/></g> <!-- abs and core -->
-      <g id="m-abd"><ellipse cx="18.6" cy="57" rx="2" ry="5"/><ellipse cx="41.4" cy="57" rx="2" ry="5"/></g> <!-- outer hip -->
-      <g id="m-add"><ellipse cx="28.3" cy="63" rx="1.8" ry="8"/><ellipse cx="31.7" cy="63" rx="1.8" ry="8"/></g> <!-- inner thigh -->
-      <g id="m-quads"><ellipse cx="23.5" cy="70" rx="5" ry="14"/><ellipse cx="36.5" cy="70" rx="5" ry="14"/></g> <!-- quadriceps -->
+      <path id="m-delt" d="M39.6 19.6C40.0 18.9 42.0 20.3 42.8 21.2C43.6 22.1 44.2 24.0 44.3 25.2C44.4 26.4 43.8 28.6 43.2 28.6C42.6 28.6 41.2 26.9 40.6 25.4C40.0 23.9 39.2 20.3 39.6 19.6ZM20.4 19.6C20.0 18.9 18.0 20.3 17.2 21.2C16.4 22.1 15.8 24.0 15.7 25.2C15.6 26.4 16.2 28.6 16.8 28.6C17.4 28.6 18.8 26.9 19.4 25.4C20.0 23.9 20.8 20.3 20.4 19.6Z"/> <!-- shoulders -->
+      <path id="m-bi" d="M41.6 28.8C41.9 27.9 43.2 27.6 43.8 28.4C44.4 29.2 44.9 31.8 45.2 33.5C45.5 35.2 45.7 37.6 45.4 38.5C45.1 39.4 44.1 39.8 43.6 39.0C43.1 38.2 42.5 35.7 42.2 34.0C41.9 32.3 41.3 29.7 41.6 28.8ZM18.4 28.8C18.1 27.9 16.8 27.6 16.2 28.4C15.6 29.2 15.1 31.8 14.8 33.5C14.5 35.2 14.3 37.6 14.6 38.5C14.9 39.4 15.9 39.8 16.4 39.0C16.9 38.2 17.5 35.7 17.8 34.0C18.1 32.3 18.7 29.7 18.4 28.8Z"/> <!-- biceps -->
+      <path id="m-core" d="M30.5 27.5C31.4 27.7 33.8 27.1 34.6 28.5C35.5 29.9 35.5 33.4 35.6 36.0C35.7 38.6 35.5 41.5 35.2 44.0C34.9 46.5 34.4 49.5 33.6 51.0C32.8 52.5 31.2 52.7 30.5 53.0C29.8 53.3 30.2 53.3 29.5 53.0C28.8 52.7 27.2 52.5 26.4 51.0C25.6 49.5 25.1 46.5 24.8 44.0C24.5 41.5 24.3 38.6 24.4 36.0C24.5 33.4 24.5 29.9 25.4 28.5C26.2 27.1 28.6 27.7 29.5 27.5C30.4 27.3 29.6 27.3 30.5 27.5Z"/> <!-- abs and core -->
+      <path id="m-abd" d="M39.6 49.0C40.0 48.6 41.1 51.0 41.4 52.5C41.7 54.0 41.6 56.8 41.4 58.0C41.2 59.2 40.6 60.5 40.2 60.0C39.8 59.5 39.3 56.8 39.2 55.0C39.1 53.2 39.2 49.4 39.6 49.0ZM20.4 49.0C20.0 48.6 18.9 51.0 18.6 52.5C18.3 54.0 18.4 56.8 18.6 58.0C18.8 59.2 19.4 60.5 19.8 60.0C20.2 59.5 20.7 56.8 20.8 55.0C20.9 53.2 20.8 49.4 20.4 49.0Z"/> <!-- outer hip -->
+      <path id="m-add" d="M31.6 59.5C31.9 57.8 33.3 57.8 33.8 58.5C34.3 59.2 34.7 61.8 34.6 64.0C34.5 66.2 33.8 71.2 33.4 72.0C33.0 72.8 32.4 71.1 32.1 69.0C31.8 66.9 31.3 61.2 31.6 59.5ZM28.4 59.5C28.1 57.8 26.7 57.8 26.2 58.5C25.7 59.2 25.3 61.8 25.4 64.0C25.5 66.2 26.2 71.2 26.6 72.0C27.0 72.8 27.6 71.1 27.9 69.0C28.2 66.9 28.7 61.2 28.4 59.5Z"/> <!-- inner thigh -->
+      <path id="m-quads" d="M36.0 55.5C36.9 53.9 38.8 55.1 39.6 56.5C40.4 57.9 41.0 61.2 41.0 64.0C41.0 66.8 40.4 71.1 39.8 73.5C39.2 75.9 38.3 78.0 37.4 78.5C36.5 79.0 35.1 78.6 34.6 76.5C34.1 74.4 34.0 69.5 34.2 66.0C34.4 62.5 35.1 57.1 36.0 55.5ZM24.0 55.5C23.1 53.9 21.2 55.1 20.4 56.5C19.6 57.9 19.0 61.2 19.0 64.0C19.0 66.8 19.6 71.1 20.2 73.5C20.8 75.9 21.7 78.0 22.6 78.5C23.5 79.0 24.9 78.6 25.4 76.5C25.9 74.4 26.0 69.5 25.8 66.0C25.6 62.5 24.9 57.1 24.0 55.5Z"/> <!-- quadriceps -->
 
       <!-- Muscles seen from the back -->
-      <g id="m-rdelt"><ellipse cx="75" cy="23" rx="3.2" ry="4.5"/><ellipse cx="105" cy="23" rx="3.2" ry="4.5"/></g> <!-- rear delts -->
-      <g id="m-ubk"><ellipse cx="90" cy="23" rx="7" ry="4"/></g> <!-- upper back and traps -->
-      <g id="m-tri"><ellipse cx="75" cy="35" rx="2.2" ry="6"/><ellipse cx="105" cy="35" rx="2.2" ry="6"/></g> <!-- triceps -->
-      <g id="m-lats"><ellipse cx="83.5" cy="35" rx="4" ry="9"/><ellipse cx="96.5" cy="35" rx="4" ry="9"/></g> <!-- lats -->
-      <g id="m-back"><ellipse cx="90" cy="42" rx="3.5" ry="8"/></g> <!-- lower back -->
-      <g id="m-gmed"><ellipse cx="80.5" cy="51" rx="3.5" ry="3"/><ellipse cx="99.5" cy="51" rx="3.5" ry="3"/></g> <!-- side glutes -->
-      <g id="m-glute"><ellipse cx="85" cy="59" rx="5.5" ry="5.5"/><ellipse cx="95" cy="59" rx="5.5" ry="5.5"/></g> <!-- gluteus maximus -->
-      <g id="m-ham"><ellipse cx="83.5" cy="77" rx="4.6" ry="11"/><ellipse cx="96.5" cy="77" rx="4.6" ry="11"/></g> <!-- hamstrings -->
-      <g id="m-calf"><ellipse cx="83.5" cy="100" rx="3.6" ry="9"/><ellipse cx="96.5" cy="100" rx="3.6" ry="9"/></g> <!-- calves -->
+      <path id="m-rdelt" d="M99.6 19.6C100.0 18.9 102.0 20.3 102.8 21.2C103.6 22.1 104.2 24.0 104.3 25.2C104.4 26.4 103.8 28.6 103.2 28.6C102.6 28.6 101.2 26.9 100.6 25.4C100.0 23.9 99.2 20.3 99.6 19.6ZM80.4 19.6C80.0 18.9 78.0 20.3 77.2 21.2C76.4 22.1 75.8 24.0 75.7 25.2C75.6 26.4 76.2 28.6 76.8 28.6C77.4 28.6 78.8 26.9 79.4 25.4C80.0 23.9 80.8 20.3 80.4 19.6Z"/> <!-- rear delts -->
+      <path id="m-ubk" d="M90.5 15.8C91.2 16.1 92.1 17.2 93.4 17.8C94.8 18.4 98.3 18.3 98.6 19.4C98.9 20.5 96.2 22.7 95.2 24.6C94.2 26.5 93.6 29.4 92.8 31.0C92.0 32.6 91.0 33.5 90.5 34.0C90.0 34.5 90.0 34.5 89.5 34.0C89.0 33.5 88.0 32.6 87.2 31.0C86.4 29.4 85.8 26.5 84.8 24.6C83.8 22.7 81.1 20.5 81.4 19.4C81.7 18.3 85.2 18.4 86.6 17.8C87.9 17.2 88.8 16.1 89.5 15.8C90.2 15.5 89.8 15.5 90.5 15.8Z"/> <!-- upper back and traps -->
+      <path id="m-tri" d="M101.8 28.6C102.1 27.6 103.4 27.4 104.0 28.2C104.6 29.0 105.2 31.7 105.4 33.5C105.6 35.3 105.7 37.8 105.4 38.8C105.1 39.8 104.1 40.0 103.6 39.2C103.1 38.4 102.7 35.8 102.4 34.0C102.1 32.2 101.5 29.6 101.8 28.6ZM78.2 28.6C77.9 27.6 76.6 27.4 76.0 28.2C75.4 29.0 74.8 31.7 74.6 33.5C74.4 35.3 74.3 37.8 74.6 38.8C74.9 39.8 75.9 40.0 76.4 39.2C76.9 38.4 77.3 35.8 77.6 34.0C77.9 32.2 78.5 29.6 78.2 28.6Z"/> <!-- triceps -->
+      <path id="m-lats" d="M93.6 29.5C94.7 27.9 99.3 27.7 100.4 28.6C101.5 29.5 100.3 32.8 100.0 35.0C99.7 37.2 99.2 40.3 98.4 42.0C97.6 43.7 96.2 45.7 95.4 45.0C94.6 44.3 93.9 40.6 93.6 38.0C93.3 35.4 92.5 31.1 93.6 29.5ZM86.4 29.5C85.3 27.9 80.7 27.7 79.6 28.6C78.5 29.5 79.7 32.8 80.0 35.0C80.3 37.2 80.8 40.3 81.6 42.0C82.4 43.7 83.8 45.7 84.6 45.0C85.4 44.3 86.1 40.6 86.4 38.0C86.7 35.4 87.5 31.1 86.4 29.5Z"/> <!-- lats -->
+      <path id="m-back" d="M90.5 34.0C91.0 34.2 92.0 33.7 92.4 35.0C92.8 36.3 92.9 39.7 93.0 42.0C93.1 44.3 93.2 47.6 92.8 49.0C92.4 50.4 91.0 50.2 90.5 50.5C90.0 50.8 90.0 50.8 89.5 50.5C89.0 50.2 87.6 50.4 87.2 49.0C86.8 47.6 86.9 44.3 87.0 42.0C87.1 39.7 87.2 36.3 87.6 35.0C88.0 33.7 89.0 34.2 89.5 34.0C90.0 33.8 90.0 33.8 90.5 34.0Z"/> <!-- lower back -->
+      <path id="m-gmed" d="M95.4 48.6C96.0 48.1 99.2 48.4 100.2 49.2C101.2 50.0 101.3 52.6 101.2 53.4C101.1 54.2 100.2 54.4 99.4 54.2C98.6 54.0 97.1 52.9 96.4 52.0C95.7 51.1 94.8 49.1 95.4 48.6ZM84.6 48.6C84.0 48.1 80.8 48.4 79.8 49.2C78.8 50.0 78.7 52.6 78.8 53.4C78.9 54.2 79.8 54.4 80.6 54.2C81.4 54.0 82.9 52.9 83.6 52.0C84.3 51.1 85.2 49.1 84.6 48.6Z"/> <!-- side glutes -->
+      <path id="m-glute" d="M90.8 52.0C91.6 50.6 93.9 51.1 95.4 51.4C96.9 51.7 99.1 52.4 100.0 53.6C100.9 54.8 100.9 57.0 100.6 58.4C100.3 59.8 99.6 61.5 98.4 62.2C97.2 62.9 94.7 63.0 93.4 62.6C92.1 62.2 91.2 61.6 90.8 59.8C90.4 58.0 90.0 53.4 90.8 52.0ZM89.2 52.0C88.4 50.6 86.1 51.1 84.6 51.4C83.1 51.7 80.9 52.4 80.0 53.6C79.1 54.8 79.1 57.0 79.4 58.4C79.7 59.8 80.4 61.5 81.6 62.2C82.8 62.9 85.3 63.0 86.6 62.6C87.9 62.2 88.8 61.6 89.2 59.8C89.6 58.0 90.0 53.4 89.2 52.0Z"/> <!-- gluteus maximus -->
+      <path id="m-ham" d="M93.0 63.4C94.0 62.3 97.6 62.3 98.8 63.2C100.0 64.1 100.3 66.7 100.4 69.0C100.5 71.3 99.8 75.1 99.2 77.0C98.6 78.9 97.5 80.2 96.6 80.4C95.7 80.6 94.7 80.1 94.0 78.4C93.3 76.7 92.8 72.5 92.6 70.0C92.4 67.5 92.0 64.5 93.0 63.4ZM87.0 63.4C86.0 62.3 82.4 62.3 81.2 63.2C80.0 64.1 79.7 66.7 79.6 69.0C79.5 71.3 80.2 75.1 80.8 77.0C81.4 78.9 82.5 80.2 83.4 80.4C84.3 80.6 85.3 80.1 86.0 78.4C86.7 76.7 87.2 72.5 87.4 70.0C87.6 67.5 88.0 64.5 87.0 63.4Z"/> <!-- hamstrings -->
+      <path id="m-calf" d="M94.4 82.6C95.2 81.5 97.5 81.5 98.4 82.4C99.3 83.3 99.6 85.8 99.6 88.0C99.6 90.2 99.1 93.8 98.6 95.5C98.1 97.2 97.3 98.2 96.6 98.4C95.9 98.6 95.1 98.0 94.6 96.4C94.1 94.8 93.8 91.3 93.8 89.0C93.8 86.7 93.6 83.7 94.4 82.6ZM85.6 82.6C84.8 81.5 82.5 81.5 81.6 82.4C80.7 83.3 80.4 85.8 80.4 88.0C80.4 90.2 80.9 93.8 81.4 95.5C81.9 97.2 82.7 98.2 83.4 98.4C84.1 98.6 84.9 98.0 85.4 96.4C85.9 94.8 86.2 91.3 86.2 89.0C86.2 86.7 86.4 83.7 85.6 82.6Z"/> <!-- calves -->
     </defs>
   </svg>
 
