@@ -1,4 +1,4 @@
-// GLUTE LAB: Start page story and program cards (GSAP)
+// Sinin: Start page story and program cards (GSAP)
 //   1. Program cards: one per Day page, read from that page (always)
 //   2. Scroll story: a GSAP timeline scrubbed by ScrollTrigger across the
 //      tall #story track drives the hero, the anatomy zoom, the label fade,
@@ -6,8 +6,8 @@
 //   3. Hero entrance on load, and the program heading and cards on scroll
 //   4. Lenis smooth scrolling, driven by GSAP's ticker
 //
-// Motion only runs when the visitor hasn't asked for reduced motion
-// (gsap.matchMedia). The class "story-on" on <html> switches the stacked
+// Motion only runs when the visitor hasn't asked for reduced motion and the
+// screen is tall enough (gsap.matchMedia, STORY_MEDIA below). The class "story-on" on <html> switches the stacked
 // static layout into the pinned stage; a small script in <head> sets it
 // early to avoid a flash. If GSAP can't load, the static layout stays.
 // Loaded with "defer" after GSAP, so script.js has filled the exercise cards.
@@ -111,8 +111,20 @@ function setUpMotion() {
 
   const mm = gsap.matchMedia();
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
+  // Story mode needs motion allowed and a screen tall enough for the pinned
+  // stage: 540px on wide screens, 620px on phones and tablets, where the
+  // text sits under the picture. Shorter screens (phones turned sideways,
+  // small phones) get the stacked layout.
+  // Keep this the same as the query in the <head> script of index.html.
+  const STORY_MEDIA = '(prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 540px), '
+    + '(prefers-reduced-motion: no-preference) and (min-height: 620px)';
+
+  // "narrow": picture across the top of the screen, shown whole (see the
+  // tablets and phones part of styles.css), so the opening view isn't zoomed
+  mm.add({ story: STORY_MEDIA, narrow: '(max-width: 900px)' }, context => {
+    if (!context.conditions.story) return;
     root.classList.add('story-on');
+    const heroPose = context.conditions.narrow ? { ...POSE.whole, filter: 'brightness(0.92)' } : POSE.hero;
 
     // ---- Muscle list and spotlight rings ----------------------------------
     let active = -1;
@@ -144,7 +156,7 @@ function setUpMotion() {
 
     // ---- Scroll story timeline (positions are progress, 0–1) --------------
     const anatomyWords = splitWords(anatomy.querySelector('.display'));
-    gsap.set(image, POSE.hero);
+    gsap.set(image, heroPose);
     gsap.set(story, { '--heat': .35 });
 
     const tl = gsap.timeline({
@@ -224,8 +236,8 @@ function setUpMotion() {
     // Redo a jump to #program or a card now that the story has its height
     if (location.hash && !location.hash.startsWith('#day-')) showPage(); // from script.js
 
-    // Reduced motion switched on: GSAP reverts every tween and split above;
-    // this puts back the rest
+    // Reduced motion switched on or screen turned sideways: GSAP reverts
+    // every tween and split above; this puts back the rest and the static layout
     return () => {
       removeEventListener('pagechange', pageListener);
       stopLenis();
@@ -234,10 +246,5 @@ function setUpMotion() {
       delete story.dataset.active;
       root.classList.remove('story-on', 'pre-intro');
     };
-  });
-
-  // No motion: make sure the static layout shows
-  mm.add('(prefers-reduced-motion: reduce)', () => {
-    root.classList.remove('story-on', 'pre-intro');
   });
 }
