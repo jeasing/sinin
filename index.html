@@ -10,20 +10,23 @@
   <!-- Fonts: Cormorant Garamond for headlines, Inter for interface and text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 
   <!-- Scroll story: switch the Start page into story mode before the first
        paint, unless reduced motion is on or the screen is too short for the
-       pinned stage (phones turned sideways): keep this query the same as
-       STORY_MEDIA in story.js. "pre-intro" hides the hero until its entrance
-       animation starts; the timeout is a safety net. story.js undoes both if
-       GSAP can't load. -->
+       pinned stage (phones turned sideways). story.js uses the same
+       STORY_MEDIA. "pre-intro" hides the hero until its entrance animation
+       starts; the timeout is a safety net. story.js undoes both if GSAP
+       can't load. -->
   <script>
+    // Motion allowed and a screen tall enough for the stage: 540px on wide
+    // screens, 620px on phones and tablets, where the text sits under the picture
+    const STORY_MEDIA = '(prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 540px), '
+      + '(prefers-reduced-motion: no-preference) and (min-height: 620px)';
     (function () {
       var root = document.documentElement;
-      if (!matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 540px), '
-        + '(prefers-reduced-motion: no-preference) and (min-height: 620px)').matches) return;
+      if (!matchMedia(STORY_MEDIA).matches) return;
       root.classList.add('story-on', 'pre-intro');
       setTimeout(function () { root.classList.remove('pre-intro'); }, 3000);
     })();
@@ -33,7 +36,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 </head>
 <body>
 
@@ -52,7 +55,7 @@
       <a href="#day-2" data-page="2"><b>Day 2</b><span>Back &amp; shoulders</span></a>
       <a href="#day-3" data-page="3"><b>Day 3</b><span>Maximus &amp; hamstrings</span></a>
       <a href="#day-4" data-page="4"><b>Day 4</b><span>Shoulders &amp; back</span></a>
-      <a href="#day-5" data-page="5"><b>Exercises</b><span>By glute muscle</span></a>
+      <a href="#day-5" data-page="5"><b>Exercises</b><span>By muscle</span></a>
     </nav>
 
     <a class="cta" href="#day-1"><span>Start<span class="cta-more"> training</span></span></a>
@@ -210,7 +213,7 @@
       <div class="head">
         <div class="eyebrow">Day 3</div>
         <h1>Maximus &amp; hamstrings</h1>
-        <p>Mostly the gluteus maximus and the hamstrings. Thrusts, kickbacks and bridges drive the maximus; Romanian deadlifts and leg curls work the hamstrings.</p>
+        <p>Mostly the gluteus maximus and the hamstrings. Sumo squats, glute bridges and kickbacks drive the maximus; Romanian deadlifts and leg curls work the hamstrings.</p>
         <ul class="chips">
           <li>5 exercises</li>
           <li>50–60 min</li>
@@ -224,10 +227,10 @@
       </div>
       <div class="grid">
         <article class="ex" id="d3-1" data-ex="rdl" data-rx="4 × 8–10 reps"></article>
-        <article class="ex" id="d3-2" data-ex="booty" data-rx="3 × 10–12 reps"></article>
-        <article class="ex" id="d3-3" data-ex="bridge" data-rx="2 × 12–15 reps per leg"></article>
-        <article class="ex" id="d3-4" data-ex="curl" data-rx="3 × 10–12 reps"></article>
-        <article class="ex" id="d3-5" data-ex="kick" data-rx="3 × 12–15 reps per leg"></article>
+        <article class="ex" id="d3-2" data-ex="dsumo" data-rx="3 × 10–12 reps"></article>
+        <article class="ex" id="d3-3" data-ex="bridge" data-rx="2 × 12–15 reps"></article>
+        <article class="ex" id="d3-4" data-ex="kick" data-rx="3 × 12–15 reps per leg"></article>
+        <article class="ex" id="d3-5" data-ex="curl" data-rx="3 × 10–12 reps"></article>
       </div>
     </section>
 
@@ -236,10 +239,10 @@
       <div class="head">
         <div class="eyebrow">Day 4</div>
         <h1>Shoulders &amp; back</h1>
-        <p>Rounded shoulders and a strong back from top to bottom. Presses and raises shape the delts; rows and back extensions build posture.</p>
+        <p>Fuller shoulders and a strong back from top to bottom. Presses, upright rows and rear delt flies shape the shoulders; dumbbell rows and back extensions build posture.</p>
         <ul class="chips">
-          <li>6 exercises</li>
-          <li>60–70 min</li>
+          <li>5 exercises</li>
+          <li>50–60 min</li>
           <li>Rest 60–120 s between sets</li>
         </ul>
         <div class="steps">
@@ -250,11 +253,10 @@
       </div>
       <div class="grid">
         <article class="ex" id="d4-1" data-ex="ohp" data-rx="4 × 8–10 reps"></article>
-        <article class="ex" id="d4-2" data-ex="lateral" data-rx="4 × 12–15 reps"></article>
+        <article class="ex" id="d4-2" data-ex="uprow" data-rx="4 × 12–15 reps"></article>
         <article class="ex" id="d4-3" data-ex="rfly" data-rx="3 × 12–15 reps"></article>
-        <article class="ex" id="d4-4" data-ex="face" data-rx="4 × 12–15 reps"></article>
-        <article class="ex" id="d4-5" data-ex="dbrow" data-rx="4 × 10 reps per arm"></article>
-        <article class="ex" id="d4-6" data-ex="backext" data-rx="3 × 10–12 reps"></article>
+        <article class="ex" id="d4-4" data-ex="dbrow" data-rx="4 × 10 reps per arm"></article>
+        <article class="ex" id="d4-5" data-ex="backext" data-rx="3 × 10–12 reps"></article>
       </div>
     </section>
 
@@ -264,7 +266,7 @@
     <section class="page intro" id="day-5" hidden>
       <p class="eyebrow">Exercise library</p>
       <h1>Exercises by muscle</h1>
-      <p class="lead">More options for each glute muscle. Swap one in when equipment is busy or you want variety.</p>
+      <p class="lead">More options for each glute muscle, plus abs and core. Swap one in when equipment is busy or you want variety.</p>
 
       <div class="lib-grid">
 
@@ -329,10 +331,10 @@
               </div>
             </li>
             <li data-ex="bridge">
-              <div class="lib-h"><b>Single-leg glute bridge</b><span class="eq">Bodyweight</span></div>
-              <p>Hips level, pause one second at the top.</p>
+              <div class="lib-h"><b>Glute bridge (floor)</b><span class="eq">Bodyweight</span></div>
+              <p>Push through your heels, hold 2 seconds at the top.</p>
               <div class="lib-l">
-                <a href="https://www.youtube.com/results?search_query=single%20leg%20glute%20bridge%20form" target="_blank" rel="noopener">Video</a>
+                <a href="https://www.youtube.com/results?search_query=glute%20bridge%20form" target="_blank" rel="noopener">Video</a>
               </div>
             </li>
           </ol>
@@ -346,7 +348,7 @@
               <div class="lib-h"><b>Hip abduction machine</b><span class="eq">Machine</span></div>
               <p>Push knees out slowly, control the return.</p>
               <div class="lib-l">
-                <a href="https://www.youtube.com/results?search_query=lean%20forward%20hip%20abduction" target="_blank" rel="noopener">Video</a>
+                <a href="https://www.youtube.com/results?search_query=seated%20hip%20abduction%20machine%20upright%20glute%20medius" target="_blank" rel="noopener">Video</a>
               </div>
             </li>
             <li>
@@ -400,9 +402,9 @@
           <ol>
             <li data-ex="abd">
               <div class="lib-h"><b>Hip abduction machine</b><span class="eq">Machine</span></div>
-              <p>Lean forward slightly to bias the deeper fibres.</p>
+              <p>Sit upright: leaning forward shifts the work to the maximus.</p>
               <div class="lib-l">
-                <a href="https://www.youtube.com/results?search_query=lean%20forward%20hip%20abduction" target="_blank" rel="noopener">Video</a>
+                <a href="https://www.youtube.com/results?search_query=seated%20hip%20abduction%20machine%20upright%20glute%20medius" target="_blank" rel="noopener">Video</a>
               </div>
             </li>
             <li>
@@ -416,7 +418,7 @@
               <div class="lib-h"><b>Side-lying hip abduction (toes in)</b><span class="eq">Bodyweight</span></div>
               <p>Side-lying, toes turned slightly down as you lift.</p>
               <div class="lib-l">
-                <a href="https://www.youtube.com/results?search_query=Side-lying%20hip%20abduction%20(toes%20in)%20form" target="_blank" rel="noopener">Video</a>
+                <a href="https://www.youtube.com/results?search_query=side%20lying%20hip%20abduction%20internal%20rotation%20glute%20minimus" target="_blank" rel="noopener">Video</a>
               </div>
             </li>
             <li>
@@ -444,6 +446,14 @@
         </section>
 
       </div>
+
+      <!-- Abs and core: full cards, filled by script.js like the Day pages -->
+      <h2 class="core-title">Abs &amp; core</h2>
+      <div class="grid">
+        <article class="ex" id="d5-1" data-ex="knee" data-rx="3 × 10–15 reps"></article>
+        <article class="ex" id="d5-2" data-ex="bug" data-rx="3 × 8–10 reps per side"></article>
+        <article class="ex" id="d5-3" data-ex="side" data-rx="3 × 20–40 s per side"></article>
+      </div>
     </section>
 
   </main>
@@ -468,7 +478,7 @@
        =================================================================== -->
   <template id="ex-card">
     <!-- Picture, number and name, sets × reps -->
-    <div class="fig"><img class="pic" data-slot="pic" width="200" height="140" alt=""></div>
+    <div class="fig"><img class="pic" data-slot="pic" width="1152" height="864" alt="" loading="lazy"></div>
     <div class="exh"><span class="num" data-slot="num"></span><h3 data-slot="name"></h3></div>
     <p class="rx"><span data-slot="rx"></span><span class="eq" data-slot="eq"></span></p>
 
@@ -481,10 +491,16 @@
       </div>
     </div>
 
-    <!-- How-to steps, tip, mistake to avoid -->
-    <ol data-slot="how"></ol>
-    <p class="cue"><b>Tip:</b> <span data-slot="tip"></span></p>
-    <p class="cue"><b>Avoid:</b> <span data-slot="avoid"></span></p>
+    <!-- "Ke tver mex?" button: reveals the steps, tip and mistake to avoid -->
+    <details class="how">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17M11 6h10M11 12h10M11 18h10"/></svg>
+        Ke tver mex?
+      </summary>
+      <ol data-slot="how"></ol>
+      <p class="cue"><b>Tip:</b> <span data-slot="tip"></span></p>
+      <p class="cue"><b>Avoid:</b> <span data-slot="avoid"></span></p>
+    </details>
 
     <!-- Video search links -->
     <div class="vids">
@@ -514,7 +530,7 @@
           <path d="M90.0 17.5C90.0 23.2 90.0 46.2 90.0 52.0M93.4 23.0C94.1 22.9 96.8 21.5 97.6 22.4C98.4 23.3 98.9 27.4 98.4 28.6C97.9 29.8 95.2 29.6 94.6 29.8M86.6 23.0C85.9 22.9 83.2 21.5 82.4 22.4C81.6 23.3 81.1 27.4 81.6 28.6C82.1 29.8 84.8 29.6 85.4 29.8M90.3 62.4C91.0 62.6 93.3 63.7 94.8 63.6C96.3 63.5 98.5 62.3 99.2 62.0M89.7 62.4C89.0 62.6 86.7 63.7 85.2 63.6C83.7 63.5 81.5 62.3 80.8 62.0M95.2 80.6C95.5 80.8 96.6 81.7 97.2 81.6C97.8 81.5 98.5 80.4 98.8 80.2M84.8 80.6C84.5 80.8 83.4 81.7 82.8 81.6C82.2 81.5 81.5 80.4 81.2 80.2"/>
         </g>
         <!-- Labels under each view -->
-        <g font-size="8" text-anchor="middle" fill="var(--mut)">
+        <g font-size="8" text-anchor="middle" fill="var(--muted)">
           <text x="30" y="126">Front</text>
           <text x="90" y="126">Back</text>
         </g>

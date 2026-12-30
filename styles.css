@@ -8,7 +8,7 @@
 
    Sections
      1. Tokens
-     2. Base and shared pieces (eyebrow, display headings, buttons)
+     2. Base and shared pieces (eyebrow, display headings)
      3. Navigation
      4. Start page: story (static layout, then story mode)
      5. Start page: program cards
@@ -33,12 +33,7 @@
   --primary: #B51226; /* accent */
   --primary-light: #E3263D; /* active states, highlights */
   --border: rgba(255, 255, 255, .12); /* borders */
-  --plate: #ECE8E5; /* light plate behind the white-background illustrations */
-
-  /* Older names, still used by the muscle-map drawing in index.html */
-  --line: #2A2A30;
-  --mut: var(--muted);
-  --rasp: var(--primary-light);
+  --plate: #ECE8E5; /* light plate behind the illustrations while they load */
 
   --bar: 64px; /* navigation height */
   --pad: max(5vw, 20px); /* page side padding */
@@ -429,17 +424,8 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   }
 }
 
-@media (max-width: 420px) {
-  .menu-txt {
-    display: none;
-  }
-
-  .cta {
-    padding: 0 14px;
-    font-size: 11px;
-    letter-spacing: .14em;
-  }
-
+/* Phones: the full button would run into the centred wordmark */
+@media (max-width: 600px) {
   /* "Start training" shows as "Start"; screen readers still hear both words */
   .cta-more {
     position: absolute;
@@ -451,16 +437,24 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   }
 }
 
+@media (max-width: 420px) {
+  .menu-txt {
+    display: none;
+  }
+
+  .cta {
+    padding: 0 14px;
+    font-size: 11px;
+    letter-spacing: .14em;
+  }
+}
+
 /* 4. Start page: story
    Static layout first (no JavaScript, reduced motion, or a screen too short
    for the stage: under 540px tall on wide screens, under 620px on phones
-   and tablets; see STORY_MEDIA in story.js): hero, picture and anatomy
+   and tablets; see STORY_MEDIA in index.html): hero, picture and anatomy
    stacked. Story mode (html.story-on) pins them on a stage.
    -------------------------------------------------------------------------- */
-.home {
-  padding: 0;
-}
-
 .stage {
   position: relative;
   display: grid;
@@ -534,6 +528,7 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   top: var(--y);
   left: var(--x);
   width: var(--r);
+  margin: calc(var(--r) / -2); /* centres it; GSAP would drop a translate */
   aspect-ratio: 1;
   border-radius: 50%;
   box-shadow:
@@ -541,7 +536,6 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
     0 0 26px 6px rgba(227, 38, 61, .7),
     0 0 0 200vmax rgba(8, 8, 10, .55); /* dims the rest of the picture */
   opacity: 0; /* story.js (GSAP) brings the open one in */
-  translate: -50% -50%;
   pointer-events: none;
 }
 
@@ -649,27 +643,31 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   padding: 0;
 }
 
-/* Picture on the right, edges fading into the dark */
+/* Picture on the right, edges fading into the dark. The left fade starts thin
+   so it doesn't hide the labels; story.js widens it before the zoom. */
 .story-on .st-fig {
   position: absolute;
   top: calc(50% + var(--bar) / 2);
   right: 0;
-  width: 64vw;
+  width: 60vw;
   translate: 0 -50%;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade, 2%)), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade, 2%)), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   mask-composite: intersect;
 }
 
-/* Text on the left, vertically centred below the nav */
+/* Text on the left, vertically centred below the nav. Not centred with
+   translate: GSAP moves this element and would drop it. */
 .story-on .st-text {
   position: absolute;
-  top: calc(50% + var(--bar) / 2);
+  top: var(--bar);
+  bottom: 0;
   left: var(--pad);
   z-index: 2;
+  display: grid;
+  align-content: center;
   width: min(36vw, 520px);
-  translate: 0 -50%;
 }
 
 .story-on .st-anat {
@@ -772,14 +770,18 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   /* The whole picture across the top, uncropped, at its own shape (so the
      rings stay on their muscles). It is as wide as the stage, but no taller
      than leaves 340px for the text below; then it shrinks and centres.
+     On tall screens picture and text move down together, so they don't
+     leave the bottom empty (440px = room for the text).
      cqw = width of the stage (not counting a desktop scrollbar). */
   .story-on .stage {
     container-type: inline-size;
     --fig-w: min(100cqw, (100svh - var(--bar) - 340px) * 1344 / 756);
+    --fig-h: calc(var(--fig-w) * 756 / 1344);
+    --fig-top: calc(var(--bar) + max(0px, (100svh - var(--bar) - var(--fig-h) - 440px) / 2));
   }
 
   .story-on .st-fig {
-    top: var(--bar);
+    top: var(--fig-top);
     left: 50%;
     width: var(--fig-w);
     translate: -50% 0;
@@ -787,12 +789,12 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
     mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
 
-  /* Text starts just under the picture (its height is 756/1344 of its width) */
+  /* Text starts just under the picture */
   .story-on .st-text {
-    top: calc(var(--bar) + var(--fig-w) * 756 / 1344 + 20px);
+    top: calc(var(--fig-top) + var(--fig-h) + 20px);
     right: var(--pad);
+    bottom: auto;
     width: auto;
-    translate: none;
   }
 
   .story-on .st-anat {
@@ -806,6 +808,17 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
 
   .story-on .scroll-hint {
     margin-top: 28px;
+  }
+}
+
+/* Upright tablets: headlines as wide as the picture above them */
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 801px) {
+  .st-hero .display {
+    font-size: 8vw;
+  }
+
+  .st-anat .display {
+    font-size: 6vw;
   }
 }
 
@@ -1022,7 +1035,8 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   border-bottom: 1px solid var(--border);
 }
 
-.head h1 {
+.head h1,
+.intro h1 {
   font-size: clamp(40px, 5.5vw, 72px);
   line-height: .95;
   text-transform: uppercase;
@@ -1104,7 +1118,7 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   background: var(--surface);
 }
 
-/* Picture on a light plate (the illustrations have white backgrounds) */
+/* Picture on a light plate */
 .ex .fig {
   background: var(--plate);
 }
@@ -1154,9 +1168,116 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   white-space: nowrap;
 }
 
+.rx .eq {
+  flex-shrink: 1; /* long equipment names wrap on small phones */
+}
+
+/* "Ke tver mex?" button: reveals the steps, tip and mistake to avoid */
+.how {
+  margin-bottom: 8px;
+}
+
+.how summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: .12em;
+  list-style: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+
+.how summary::-webkit-details-marker {
+  display: none;
+}
+
+.how svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--primary-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .2s, transform .3s var(--out);
+}
+
+/* Arrow: points down, flips up when open */
+.how summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .3s var(--out);
+}
+
+/* Not on touch screens, where hover would stick after a tap */
+@media (hover: hover) {
+  .how summary:hover {
+    border-color: var(--primary-light);
+    background: rgba(227, 38, 61, .08);
+  }
+
+  .how summary:hover svg {
+    transform: scale(1.15);
+  }
+
+  .how:not([open]) summary:hover::after {
+    transform: translateY(1px) rotate(45deg);
+  }
+}
+
+.how summary:active {
+  transform: scale(.98);
+}
+
+.how[open] summary {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.how[open] svg {
+  stroke: currentColor;
+}
+
+.how[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+/* Slide open; browsers without ::details-content just show it */
+@media (prefers-reduced-motion: no-preference) {
+  .how {
+    interpolate-size: allow-keywords;
+  }
+
+  .how::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .35s var(--out), content-visibility .35s allow-discrete;
+  }
+
+  .how[open]::details-content {
+    height: auto;
+  }
+}
+
+/* While one is open, the card beside it keeps its own height */
+.grid:has(.how[open]) {
+  align-items: start;
+}
+
 /* How-to steps */
 .ex ol {
-  margin: 0 0 10px;
+  margin: 14px 0 10px;
   padding-left: 1.2em;
   color: #D6D6DA;
   font-size: 15px;
@@ -1272,14 +1393,13 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
 
 /* 10. Exercises page (library): one column per glute muscle
    -------------------------------------------------------------------------- */
-.intro h1 {
-  font-size: clamp(40px, 5.5vw, 72px);
-  line-height: .95;
-  text-transform: uppercase;
-}
-
 .intro .lead {
   margin: 14px 0 clamp(28px, 4vw, 44px);
+}
+
+.core-title {
+  margin: clamp(28px, 4vw, 44px) 0 18px;
+  font-size: 34px;
 }
 
 .lib-grid {
