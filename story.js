@@ -7,12 +7,13 @@
 //   4. Lenis smooth scrolling, driven by GSAP's ticker
 //
 // Motion only runs when the visitor hasn't asked for reduced motion and the
-// screen is tall enough (gsap.matchMedia, STORY_MEDIA below). The class "story-on" on <html> switches the stacked
-// static layout into the pinned stage; a small script in <head> sets it
+// screen is tall enough (gsap.matchMedia with STORY_MEDIA, defined in the
+// <head> script of index.html). The class "story-on" on <html> switches the
+// stacked static layout into the pinned stage; the <head> script sets it
 // early to avoid a flash. If GSAP can't load, the static layout stays.
 // Loaded with "defer" after GSAP, so script.js has filled the exercise cards.
 "use strict";
-/* global gsap, ScrollTrigger, SplitText, Lenis, showPage */
+/* global gsap, ScrollTrigger, SplitText, Lenis, STORY_MEDIA, showPage */
 
 const root = document.documentElement;
 
@@ -23,8 +24,8 @@ const programGrid = document.getElementById('prog-grid');
 
 for (const page of document.querySelectorAll('.page[id^="day-"]')) {
   const n = +page.id.slice(4);
+  if (!page.querySelector('.head')) continue; // Start and Exercises pages
   const grid = page.querySelector('.grid');
-  if (!grid) continue; // Start and Exercises pages
 
   const summary = page.querySelector('.head p').textContent.split('. ')[0].replace(/\.$/, '') + '.';
   const chips = [...page.querySelectorAll('.chips li')].map(li => li.textContent);
@@ -75,7 +76,7 @@ function setUpMotion() {
   // Image poses: zoom and focus point (% of the image). The focus points are
   // the centres of the rings in index.html.
   const POSE = {
-    hero:  { scale: 1.06, transformOrigin: '80% 55%',     filter: 'brightness(0.92)' },
+    hero:  { scale: 1,    transformOrigin: '50% 50%',     filter: 'brightness(0.92)' }, // unzoomed: the labels reach the edges
     whole: { scale: 1,    transformOrigin: '50% 50%',     filter: 'brightness(1)' },
     max:   { scale: 1.45, transformOrigin: '44.6% 56.9%' },
     med:   { scale: 1.6,  transformOrigin: '40.2% 25.1%' },
@@ -111,20 +112,8 @@ function setUpMotion() {
 
   const mm = gsap.matchMedia();
 
-  // Story mode needs motion allowed and a screen tall enough for the pinned
-  // stage: 540px on wide screens, 620px on phones and tablets, where the
-  // text sits under the picture. Shorter screens (phones turned sideways,
-  // small phones) get the stacked layout.
-  // Keep this the same as the query in the <head> script of index.html.
-  const STORY_MEDIA = '(prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 540px), '
-    + '(prefers-reduced-motion: no-preference) and (min-height: 620px)';
-
-  // "narrow": picture across the top of the screen, shown whole (see the
-  // tablets and phones part of styles.css), so the opening view isn't zoomed
-  mm.add({ story: STORY_MEDIA, narrow: '(max-width: 900px)' }, context => {
-    if (!context.conditions.story) return;
+  mm.add(STORY_MEDIA, () => {
     root.classList.add('story-on');
-    const heroPose = context.conditions.narrow ? { ...POSE.whole, filter: 'brightness(0.92)' } : POSE.hero;
 
     // ---- Muscle list and spotlight rings ----------------------------------
     let active = -1;
@@ -156,7 +145,7 @@ function setUpMotion() {
 
     // ---- Scroll story timeline (positions are progress, 0–1) --------------
     const anatomyWords = splitWords(anatomy.querySelector('.display'));
-    gsap.set(image, heroPose);
+    gsap.set(image, POSE.hero);
     gsap.set(story, { '--heat': .35 });
 
     const tl = gsap.timeline({
@@ -178,10 +167,11 @@ function setUpMotion() {
 
     tl.to(progressBar, { scaleX: 1, ease: 'none', duration: 1 }, 0)
 
-      // Hero out, picture pulls back to the whole view, labels fade away
+      // Hero out, picture brightens, labels fade away
       .to(hero, { autoAlpha: 0, y: -60, duration: .14, ease: 'power1.in' }, .10)
       .to(image, { ...POSE.whole, duration: .20 }, .12)
       .to(cleanPicture, { opacity: 1, duration: .16, ease: 'none' }, .18)
+      .fromTo(figure, { '--fade': '2%' }, { '--fade': '26%', duration: .10, ease: 'none' }, .20)
       .to(story, { '--heat': 1, duration: .25, ease: 'none' }, .20)
 
       // Anatomy text in, headline words rise in turn
