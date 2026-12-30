@@ -23,7 +23,7 @@ const MUSCLES = {
 // One entry per exercise. A Day page shows one with <article class="ex" data-ex="ID"> in index.html.
 //   name: title on the card
 //   equipment: what you need (shown on the card)
-//   img: picture file in images/ (leave out to use ID.svg)
+//   img: picture file in images/
 //   search: words for the YouTube and TikTok video search
 //   main: muscle keys worked most (strong highlight on the map)
 //   support: muscle keys that help (faint highlight)
@@ -183,6 +183,7 @@ const EXERCISES = {
   },
   pulldown: {
     name: 'Lat pulldown',
+    img: 'pulldown.jpeg',
     equipment: 'Cable machine',
     search: 'lat pulldown form',
     main: ['lats'],
@@ -257,6 +258,7 @@ const EXERCISES = {
   },
   ohp: {
     name: 'Dumbbell shoulder press',
+    img: 'ohp.jpeg',
     equipment: 'Dumbbells + bench',
     search: 'seated dumbbell shoulder press form',
     main: ['delt'],
@@ -331,6 +333,7 @@ const EXERCISES = {
   },
   pushdown: {
     name: 'Cable triceps pushdown',
+    img: 'pushdown.jpeg',
     equipment: 'Cable + rope or bar',
     search: 'cable tricep pushdown form',
     main: ['tri'],

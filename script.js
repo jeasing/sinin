@@ -34,7 +34,7 @@ function fillCard(card, number) {
 
   // Picture, number, name, sets × reps
   const picture = slot('pic');
-  picture.src = 'images/' + (exercise.img || id + '.svg');
+  picture.src = 'images/' + exercise.img;
   picture.alt = 'Illustration: ' + exercise.name;
   slot('num').textContent = number;
   slot('name').textContent = exercise.name;
