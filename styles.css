@@ -877,11 +877,13 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   }
 
   .st-hero .eyebrow,
-  .st-hero .scroll-hint {
+  .st-hero .scroll-hint,
+  .program > .eyebrow {
     justify-content: center;
   }
 
-  .st-hero .eyebrow::before {
+  .st-hero .eyebrow::before,
+  .program > .eyebrow::before {
     display: none; /* a line on one side only would look off-centre */
   }
 
@@ -925,6 +927,20 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
 
 .program .display {
   font-size: clamp(36px, 5vw, 72px);
+}
+
+/* Tablets and phones: heading centred, each half on one line */
+@media (max-width: 900px) {
+  .program > .display {
+    font-size: min(7.2vw, 56px);
+    text-align: center;
+  }
+
+  .program > .lead {
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
 }
 
 .prog-grid {
