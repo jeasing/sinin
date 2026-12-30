@@ -484,8 +484,17 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   order: -1; /* static layout: headline before the picture */
 }
 
+/* First letters only; the taller lines leave room for the tails of g and y,
+   which the word animation would crop */
 .st-hero .display {
-  font-size: clamp(40px, 5vw, 80px);
+  font-size: clamp(40px, 4.6vw, 76px);
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+/* "well, o" stays together, so the "o" never sits alone on a line */
+.st-hero .display span {
+  white-space: nowrap;
 }
 
 .st-anat .display {
@@ -647,10 +656,10 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
    so it doesn't hide the labels; story.js widens it before the zoom. */
 .story-on .st-fig {
   position: absolute;
-  top: calc(50% + var(--bar) / 2);
-  right: 0;
+  inset: var(--bar) 0 0 auto;
   width: 60vw;
-  translate: 0 -50%;
+  height: fit-content;
+  margin: auto 0; /* centres it; GSAP would keep a translate after a rotation */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade, 2%)), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 var(--fade, 2%)), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
@@ -781,10 +790,9 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   }
 
   .story-on .st-fig {
-    top: var(--fig-top);
-    left: 50%;
+    inset: var(--fig-top) 0 auto;
     width: var(--fig-w);
-    translate: -50% 0;
+    margin: 0 auto;
     -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
     mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
@@ -811,12 +819,8 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
   }
 }
 
-/* Upright tablets: headlines as wide as the picture above them */
+/* Upright tablets: anatomy headline as wide as the picture above it */
 @media (min-width: 601px) and (max-width: 900px) and (min-height: 801px) {
-  .st-hero .display {
-    font-size: 8vw;
-  }
-
   .st-anat .display {
     font-size: 6vw;
   }
@@ -863,6 +867,24 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
 }
 
 @media (max-width: 900px) {
+  /* Opening text centred under the picture, each half on one line */
+  .st-hero {
+    text-align: center;
+  }
+
+  .st-hero .display {
+    font-size: min(12vw, 14vh, 84px);
+  }
+
+  .st-hero .eyebrow,
+  .st-hero .scroll-hint {
+    justify-content: center;
+  }
+
+  .st-hero .eyebrow::before {
+    display: none; /* a line on one side only would look off-centre */
+  }
+
   /* Static layout: picture edge to edge */
   html:not(.story-on) .st-fig {
     margin: 0 calc(-1 * var(--pad));
@@ -872,10 +894,6 @@ body:is([data-page="1"], [data-page="2"], [data-page="3"], [data-page="4"]) .cta
 @media (max-width: 600px) {
   .stage {
     gap: 32px;
-  }
-
-  .st-hero .display {
-    font-size: clamp(38px, 11vw, 52px);
   }
 
   .st-anat .display {
